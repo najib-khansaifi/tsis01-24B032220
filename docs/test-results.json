@@ -1,0 +1,147 @@
+{
+  "base_url": "http://localhost:8765",
+  "executed": "2026-12-04 02:31",
+  "browser": "Chromium (Google Chrome, headless) via Playwright",
+  "passed": 23,
+  "total": 23,
+  "results": [
+    {
+      "id": "T01",
+      "name": "All 20 pages, chooser, 404 and assets return HTTP 200",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T02",
+      "name": "<html lang>, dir (rtl for Pashto) and UTF-8 are correct on every page",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T03",
+      "name": "Language switcher is on all 20 pages, keeps the current page, and works by click",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T04",
+      "name": "All 4 dictionaries have the same 114 keys, none empty; no placeholders left in HTML",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T05",
+      "name": "No kk/ru/ps string is left identical to English (except names, years, tech terms)",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T06",
+      "name": "Kazakh-specific letters, Cyrillic and Arabic-script text are present and rendered",
+      "result": "PASS",
+      "detail": "kazakh letters found: әғқңөұүі"
+    },
+    {
+      "id": "T07",
+      "name": "No horizontal scrolling on 20 pages at 375, 768 and 1440 px wide",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T08",
+      "name": "Mobile menu opens, sets aria-expanded and closes with Escape",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T09",
+      "name": "Every image has non-empty translated alt text and loads",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T10",
+      "name": "All internal links and #anchors resolve (no broken links)",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T11",
+      "name": "Contact form validates (empty, short, bad email), shows translated errors, prepares UTF-8 mailto in all 4 languages",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T12",
+      "name": "Accessibility: one h1, no heading jumps, labeled landmarks and inputs, skip link works by keyboard",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T13",
+      "name": "WCAG AA contrast (>= 4.5:1) for every text/background pair in the palette",
+      "result": "PASS",
+      "detail": "below 4.5: {}"
+    },
+    {
+      "id": "T14",
+      "name": "Every page has its own translated <title> and meta description",
+      "result": "PASS",
+      "detail": "[]{}"
+    },
+    {
+      "id": "T15",
+      "name": "With JavaScript disabled: text, navigation and language links work; form hidden with a fallback message",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T16",
+      "name": "404 page is friendly and shows a way home in all four languages",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "T17",
+      "name": "Privacy: no phone, student ID or address published; photo has no EXIF/GPS; email never written in full in HTML",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T18",
+      "name": "Security: CSP on every page, no inline scripts/styles/handlers, no secrets, HTTPS redirect rule present",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T19",
+      "name": "Performance/privacy: no third-party requests and every page weighs under 300 KB",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T20",
+      "name": "Chooser shows 4 language cards, remembers the choice, and ?choose shows the cards again",
+      "result": "PASS",
+      "detail": "cards=4 redirected=True stays=True"
+    },
+    {
+      "id": "T21",
+      "name": "prefers-reduced-motion: cards are fully visible with no reveal animation",
+      "result": "PASS",
+      "detail": "opacity=1"
+    },
+    {
+      "id": "T22",
+      "name": "Pashto pages are laid out right-to-left (text direction rtl, brand on the right, language switcher on the left)",
+      "result": "PASS",
+      "detail": "dir=rtl brand_x=971.859375 lang_x=120"
+    },
+    {
+      "id": "T23",
+      "name": "All required website content (education, subjects, achievements, hobbies, activities, plans, projects, privacy) is visible on its page in all 4 languages",
+      "result": "PASS",
+      "detail": "[]"
+    }
+  ]
+}

@@ -272,8 +272,8 @@ def main():
 
         # T13 colour contrast of the palette pairs actually used --------------------------------------------------------
         pairs = {"text on ivory": ("#141413", "#FAF9F5"), "secondary text on ivory": ("#3D3D3A", "#FAF9F5"),
-                 "muted text on ivory": ("#73726C", "#FAF9F5"), "text on card": ("#141413", "#F0EEE6"),
-                 "muted text on card": ("#73726C", "#F0EEE6"),
+                 "text on card": ("#141413", "#F0EEE6"), "secondary text on card": ("#3D3D3A", "#F0EEE6"),
+                 
                  "button text on clay": ("#141413", "#D97757"), "ivory on slate (active nav)": ("#FAF9F5", "#141413"),
                  "chip on blue": ("#141413", "#6A9BCC"), "chip on green": ("#141413", "#788C5D")}
         low = {k: round(contrast(*v), 2) for k, v in pairs.items() if contrast(*v) < 4.5}
@@ -409,6 +409,24 @@ def main():
         lang_x = page.evaluate("document.querySelector('.lang-switch').getBoundingClientRect().left")
         record("T22", "Pashto pages are laid out right-to-left (text direction rtl, brand on the right, language switcher on the left)",
                txt_align == "rtl" and brand_x > lang_x, f"dir={txt_align} brand_x={brand_x} lang_x={lang_x}")
+
+        # T23 required content present on the right page in every language ------------------------------------------------------------------
+        required = {
+            "index": ["site.name", "home.role", "home.intro", "home.c1.t", "home.c2.t", "home.c3.t"],
+            "education": ["edu.kbtu.h", "edu.kbtu.meta", "edu.hs.h", "edu.t1.d", "edu.t2.d", "edu.s1.h", "edu.s2.h", "edu.s3.h", "edu.s4.h", "edu.s5.h"],
+            "portfolio": ["port.p1.h", "port.p1.d", "port.p2.h", "port.p2.d"],
+            "about": ["about.ach1", "about.ach2", "about.ach3", "about.int1", "about.int2", "about.int3", "about.act1", "about.act2", "about.act3", "about.lang1", "about.plan.d"],
+            "contact": ["contact.f.name", "contact.f.send", "contact.priv1", "contact.priv2", "contact.priv3"],
+        }
+        bad = []
+        for l in LANGS:
+            for pg, keys in required.items():
+                page.goto(url(l, pg))
+                body = " ".join(page.inner_text("body").split())
+                for k in keys:
+                    if " ".join(dicts[l][k].split()) not in body:
+                        bad.append(f"{l}/{pg}: {k}")
+        record("T23", "All required website content (education, subjects, achievements, hobbies, activities, plans, projects, privacy) is visible on its page in all 4 languages", not bad, str(bad[:5]))
 
         browser.close()
 

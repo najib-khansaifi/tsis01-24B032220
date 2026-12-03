@@ -65,7 +65,7 @@ main:focus { outline: none; }
 
 .wrap { width: min(100% - 40px, 1040px); margin-inline: auto; }
 .section { padding-block: clamp(24px, 5vw, 48px); }
-.muted { color: var(--muted); }
+.muted { color: var(--text-2); }
 .meta { color: var(--text-2); font-size: 0.95rem; margin-bottom: 0.75em; }
 .lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--text-2); max-width: 62ch; }
 .visually-hidden {
