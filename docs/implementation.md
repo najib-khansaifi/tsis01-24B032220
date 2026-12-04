@@ -10,12 +10,12 @@
   - Dependencies: none in the site; `build.py` imports only the standard library; tests use Playwright (development only).
   - Removed or changed after inspection: the scroll-reveal animation (flicker, hidden content in print); `__pycache__` committed by mistake (now in `.gitignore`); an overstated claim that the build "can never let untranslated text through" (reworded); an overstated claim that the email address is "not in the HTML source" (reworded: it is split into pieces and joined by JavaScript).
   - No placeholder (lorem ipsum) text, no external scripts, fonts or analytics, no secrets or passwords anywhere in the repository (test T18 scans for these).
-  - Fabrication check: every fact on the site comes from the owner's own messages; the facts were compared against the dictionaries in all four languages.
+  - Fabrication check: every fact on the site comes from the owner's own messages; an independent review agent also compared dates, school names and study year across all four languages and found them consistent.
 
 ## Task 5. Multilingual and accessible experience
 - **Languages:** English, Kazakh, Russian (required) and Pashto, the owner's mother tongue, which is right-to-left. Dari and Turkish are mentioned only as spoken languages.
 - **Completeness:** navigation, buttons, form labels, validation messages, privacy statement, alt text, `<title>` and meta description exist in all four languages (115 keys each; the build stops if a key is missing or empty).
 - **Switching:** a switcher on every page and on the chooser keeps the same page; the language is remembered (test T03, T20).
 - **Declaring language:** `<html lang>` and `dir` on every page, UTF-8 meta tag and `AddDefaultCharset UTF-8` in `.htaccess` (test T02).
-- **Accuracy checks:** automatic script checks per string (T04, T28); a check that nothing was left in English (T05); Kazakh-specific letters present (T06). These cannot judge wording quality. Kazakh and Russian were drafted by Claude and read by the owner only to the extent of his Kazakh and Russian level; Pashto is the owner's native language and must be proofread by him. Remaining wording doubts are listed in `docs/ai-review-log.md`.
+- **Accuracy checks:** automatic script checks per string (T04, T28); a check that nothing was left in English (T05); Kazakh-specific letters present (T06). These cannot judge wording quality. Kazakh, Russian and Pashto were drafted by Claude and have not yet been proofread by a native speaker; Pashto is the owner's native language, so he is the right person to proofread it. Remaining wording doubts are listed in `docs/ai-review-log.md`.
 - **Accessibility:** skip link, landmarks with labels, visible focus outline, labelled form fields, errors announced through a live region, alt text translated, colour contrast checked (T12, T13), zoom to 400% (T26), reduced-motion support (T21).
