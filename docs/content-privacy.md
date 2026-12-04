@@ -12,7 +12,7 @@
 | Achievements (math olympiad medal, two grants) | Public | About. Owner chose to publish. |
 | Hobbies, activities, spoken languages | Public | About. |
 | Future plans | Public | About. |
-| Email address | Public (protected) | Contact. Built by JavaScript so it is not in the HTML source. A separate project mailbox would be safer if spam appears. |
+| Email address | Public (protected) | Contact. The address is split into pieces in the HTML and joined by JavaScript, so the full string is not written in the source. This stops only the simplest scrapers; the HTML still contains the pieces. A separate project mailbox would be safer if spam appears. |
 | Student ID | Private | Not on any page. It is only part of the hosting sub-domain, as the assignment instructions suggest. |
 | Phone number, home address | Omitted | Never published. |
 | Grades, transcripts, certificates, documents | Omitted | Never published. |
@@ -24,7 +24,7 @@
 
 | Item | EN | KK | RU | PS | Source / owner / licence |
 |---|---|---|---|---|---|
-| Page text (5 pages, 114 strings) | yes | yes | yes | yes | Drafted by Claude from facts given by the owner; English original; kk/ru/ps translations drafted by Claude and to be reviewed by the owner. |
+| Page text (5 pages, 115 strings) | yes | yes | yes | yes | Drafted by Claude from facts given by the owner; English original; kk/ru/ps translations drafted by Claude and to be reviewed by the owner. |
 | Portrait photo `najib.jpg` | – | – | – | – | Owner's own photo (original file IMG_0816.jpeg). All rights reserved by the owner. |
 | Logo mark "SN" and favicon | – | – | – | – | Created for this project (text on a circle), MIT. |
 | Icons | – | – | – | – | None used; bullets and timeline dots are drawn with CSS. |

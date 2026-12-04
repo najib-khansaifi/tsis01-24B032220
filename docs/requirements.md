@@ -68,7 +68,7 @@ IDs are stable. "Test" columns in `docs/traceability.md` map each AC to executed
 **US05 – As a visitor I want to contact Saifi without exposing my data to a third-party service.** (FR-07, NFR-05)
 - **AC-09** Given I submit the form empty, with a 9-character message or with an invalid email, Then I see an error in my language and focus moves to the first wrong field.
 - **AC-10** Given valid input, When I press the button, Then my email app opens with the recipient, subject and UTF-8 message prepared.
-- **AC-11** Given I read the HTML source, Then the full email address does not appear in it.
+- **AC-11** Given I read the HTML source, Then the full email address does not appear as one string (it is split and joined by JavaScript; this is basic scraper resistance, not strong protection).
 
 **US06 – As a keyboard or screen-reader user I want an accessible site.** (NFR-03)
 - **AC-12** Given I press Tab on a page, Then the first stop is a "skip to content" link that moves focus to the main content; each page has one h1, labelled navigation landmarks and labelled form fields.
