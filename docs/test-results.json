@@ -1,6 +1,6 @@
 {
   "base_url": "http://localhost:8765",
-  "executed": "2026-12-04 17:22",
+  "executed": "2026-12-04 17:24",
   "browser": "Chromium (Google Chrome, headless) via Playwright",
   "passed": 28,
   "total": 28,
@@ -127,9 +127,9 @@
     },
     {
       "id": "T21",
-      "name": "prefers-reduced-motion switches smooth scrolling off (and it is on for everyone else)",
+      "name": "Animations: hero entrance + smooth scrolling for everyone; both switched off under prefers-reduced-motion; the animation never changes opacity",
       "result": "PASS",
-      "detail": "reduced=auto normal=smooth"
+      "detail": "reduced=auto/none normal=smooth/rise opacity=1"
     },
     {
       "id": "T22",

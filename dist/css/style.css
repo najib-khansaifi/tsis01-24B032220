@@ -229,12 +229,22 @@ main:focus { outline: none; }
 
 /* Motion: the only animations are the small button transitions and smooth anchor scrolling; both are switched off
    for visitors who prefer reduced motion. Content is never hidden waiting for an animation. */
+/* Entrance: the hero and page headings slide up a few pixels. Only the position animates (never opacity),
+   so no text is ever invisible while it plays. */
+@keyframes rise { from { transform: translateY(14px); } to { transform: none; } }
+.hero-text, .portrait, .page-head { animation: rise .7s ease-out both; }
+.btn:hover, .lang-card:hover { transform: translateY(-2px); }
+.lang-card { transition: transform .15s ease, background-color .15s ease; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
+  .btn, .lang-card { transition: none; }
+  .btn:hover, .lang-card:hover { transform: none; }
+  .hero-text, .portrait, .page-head { animation: none; }
 }
 
 @media print {
   .site-header, .skip-link, .menu-btn, .form { display: none !important; }
   body { background: #fff; }
+  * { animation: none !important; transition: none !important; }
 }

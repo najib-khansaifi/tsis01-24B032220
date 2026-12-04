@@ -458,14 +458,18 @@ def main():
         rp = c7.new_page()
         rp.goto(url("en", "index"))
         reduced = rp.evaluate("getComputedStyle(document.documentElement).scrollBehavior")
+        reduced_anim = rp.evaluate("getComputedStyle(document.querySelector('.hero-text')).animationName")
         c7.close()
         c7b = browser.new_context(reduced_motion="no-preference")
         np_ = c7b.new_page()
         np_.goto(url("en", "index"))
         normal = np_.evaluate("getComputedStyle(document.documentElement).scrollBehavior")
+        normal_anim = np_.evaluate("getComputedStyle(document.querySelector('.hero-text')).animationName")
+        hero_opacity = np_.evaluate("getComputedStyle(document.querySelector('.hero-text')).opacity")
         c7b.close()
-        record("T21", "prefers-reduced-motion switches smooth scrolling off (and it is on for everyone else)", reduced == "auto" and normal == "smooth",
-               f"reduced={reduced} normal={normal}")
+        record("T21", "Animations: hero entrance + smooth scrolling for everyone; both switched off under prefers-reduced-motion; the animation never changes opacity",
+               reduced == "auto" and normal == "smooth" and reduced_anim == "none" and normal_anim == "rise" and hero_opacity == "1",
+               f"reduced={reduced}/{reduced_anim} normal={normal}/{normal_anim} opacity={hero_opacity}")
 
         # T22 RTL layout for Pashto ----------------------------------------------------------------------------------------------------------
         page.goto(url("ps", "index"))
