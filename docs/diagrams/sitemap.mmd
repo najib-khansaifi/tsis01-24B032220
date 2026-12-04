@@ -1,0 +1,14 @@
+flowchart TD
+    Root["/ (language chooser)"] --> EN["/en/"]
+    Root --> KK["/kk/"]
+    Root --> RU["/ru/"]
+    Root --> PS["/ps/ (right-to-left)"]
+    EN --> H["index.html Home"]
+    EN --> E["education.html Education"]
+    EN --> P["portfolio.html Projects"]
+    EN --> A["about.html About me"]
+    EN --> C["contact.html Contact + privacy"]
+    KK -.same 5 pages.-> H
+    RU -.same 5 pages.-> H
+    PS -.same 5 pages.-> H
+    Root --> N["/404.html"]

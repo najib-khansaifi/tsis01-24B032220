@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph Source["Source (repository)"]
+        T["Templates: home, education, portfolio, about, contact + partials head, header, footer"]
+        D["Dictionaries: en.json, kk.json, ru.json, ps.json (114 keys each)"]
+        CSS["style.css (Claude palette tokens)"]
+        JS["main.js (menu, form, language memory) / chooser.js"]
+    end
+    B["build.py (checks keys, renders pages)"]
+    subgraph Dist["dist/ (uploaded to htdocs)"]
+        Pages["20 pre-rendered pages + chooser + 404"]
+        Assets["css, js, photo, favicon, .htaccess"]
+    end
+    subgraph Browser["Visitor browser"]
+        View["Rendered page (lang, dir)"]
+        LS[("localStorage: lang")]
+        Mail["Visitor email app"]
+    end
+    T --> B
+    D --> B
+    B --> Pages
+    CSS --> Assets
+    JS --> Assets
+    Pages --> View
+    Assets --> View
+    View <--> LS
+    View -- "mailto:" --> Mail
+    Tests["tests/run_tests.py (Playwright)"] -. checks .-> Pages

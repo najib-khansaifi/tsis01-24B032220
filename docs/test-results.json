@@ -1,9 +1,9 @@
 {
   "base_url": "http://localhost:8765",
-  "executed": "2026-12-04 02:31",
+  "executed": "2026-12-04 17:22",
   "browser": "Chromium (Google Chrome, headless) via Playwright",
-  "passed": 23,
-  "total": 23,
+  "passed": 28,
+  "total": 28,
   "results": [
     {
       "id": "T01",
@@ -25,7 +25,7 @@
     },
     {
       "id": "T04",
-      "name": "All 4 dictionaries have the same 114 keys, none empty; no placeholders left in HTML",
+      "name": "All 4 dictionaries have the same 115 keys, none empty, each string in the right script; no placeholders left in HTML",
       "result": "PASS",
       "detail": "[]"
     },
@@ -43,7 +43,7 @@
     },
     {
       "id": "T07",
-      "name": "No horizontal scrolling on 20 pages at 375, 768 and 1440 px wide",
+      "name": "No horizontal scrolling and intact side margins on 20 pages at 320, 375, 768 and 1440 px wide",
       "result": "PASS",
       "detail": "[]"
     },
@@ -67,7 +67,7 @@
     },
     {
       "id": "T11",
-      "name": "Contact form validates (empty, short, bad email), shows translated errors, prepares UTF-8 mailto in all 4 languages",
+      "name": "Contact form validates (empty, short, bad email, too long once encoded), shows and announces translated errors, prepares a UTF-8 mailto with translated subject in all 4 languages",
       "result": "PASS",
       "detail": "[]"
     },
@@ -79,9 +79,9 @@
     },
     {
       "id": "T13",
-      "name": "WCAG AA contrast (>= 4.5:1) for every text/background pair in the palette",
+      "name": "WCAG AA contrast from the real CSS: text >= 4.5:1, input borders and focus outline >= 3:1, and the input border really uses that colour",
       "result": "PASS",
-      "detail": "below 4.5: {}"
+      "detail": "failing: {}"
     },
     {
       "id": "T14",
@@ -103,7 +103,7 @@
     },
     {
       "id": "T17",
-      "name": "Privacy: no phone, student ID or address published; photo has no EXIF/GPS; email never written in full in HTML",
+      "name": "Privacy: no phone, student ID or address published; photo has no EXIF/GPS; the full email address is not written in any script",
       "result": "PASS",
       "detail": "[]"
     },
@@ -127,9 +127,9 @@
     },
     {
       "id": "T21",
-      "name": "prefers-reduced-motion: cards are fully visible with no reveal animation",
+      "name": "prefers-reduced-motion switches smooth scrolling off (and it is on for everyone else)",
       "result": "PASS",
-      "detail": "opacity=1"
+      "detail": "reduced=auto normal=smooth"
     },
     {
       "id": "T22",
@@ -142,6 +142,36 @@
       "name": "All required website content (education, subjects, achievements, hobbies, activities, plans, projects, privacy) is visible on its page in all 4 languages",
       "result": "PASS",
       "detail": "[]"
+    },
+    {
+      "id": "T24",
+      "name": "Anchor link 'Read more' -> #teaching lands with the heading visible (phone, small laptop, desktop; 4 languages)",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T25",
+      "name": "Every card and text block is fully opaque immediately after load, on screen and in print (6 fresh loads)",
+      "result": "PASS",
+      "detail": "lowest opacity seen: {'screen': 1.0, 'print': 1.0}"
+    },
+    {
+      "id": "T26",
+      "name": "At 320x256 (about 400% zoom) the header is not sticky and the last menu item can be scrolled into view",
+      "result": "PASS",
+      "detail": "position=static box={'x': 20, 'y': 107.546875, 'width': 280, 'height': 41.875}"
+    },
+    {
+      "id": "T27",
+      "name": ".htaccess: loop-safe HTTPS redirect with query string kept, 404 page exists, UTF-8 and no folder listing (static check only)",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "id": "T28",
+      "name": "Negative test: the build rejects Russian in the Kazakh file, Dari in the Pashto file and Kazakh letters in the Russian file",
+      "result": "PASS",
+      "detail": "not detected: []"
     }
   ]
 }

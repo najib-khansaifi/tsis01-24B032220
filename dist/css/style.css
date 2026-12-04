@@ -81,7 +81,13 @@ main:focus { outline: none; }
 .skip-link:focus { top: 12px; }
 
 /* Header */
-.site-header { background: var(--ivory); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+.site-header { background: var(--ivory); border-bottom: 1px solid var(--line); }
+/* The header sticks only on wide AND tall screens. On phones, short or zoomed screens it scrolls away,
+   so it can never cover the content (WCAG 1.4.10 reflow) and anchor jumps land in view. */
+@media (min-width: 780px) and (min-height: 500px) {
+  html { scroll-padding-top: 140px; }
+  .site-header { position: sticky; top: 0; z-index: 50; }
+}
 .header-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-block: 12px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-inline-end: auto; }
 .brand:hover { background: none; }
@@ -157,14 +163,14 @@ main:focus { outline: none; }
 
 /* Cards and lists */
 .page-head { padding-block: clamp(28px, 6vw, 56px) 0; }
-.cards { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); list-style: none; margin: 0; padding: 0; }
-.cards-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.cards { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); list-style: none; margin: 0; padding: 0; }
+.cards-2 { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
 .card {
   background: var(--ivory-2); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(18px, 3vw, 28px);
 }
 .card > :last-child { margin-bottom: 0; }
 .more { font-weight: 600; }
-.two-col { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.two-col { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
 .plain { margin: 0; padding-inline-start: 1.2em; }
 .plain li { margin-bottom: 0.4em; }
 
@@ -200,7 +206,7 @@ main:focus { outline: none; }
 .form[hidden] { display: none; }
 .field label { display: block; font-weight: 600; margin-bottom: 6px; }
 .field input, .field textarea {
-  width: 100%; font: inherit; color: var(--slate); background: var(--ivory); border: 2px solid var(--gray); border-radius: 12px; padding: 12px 14px;
+  width: 100%; font: inherit; color: var(--slate); background: var(--ivory); border: 2px solid var(--muted); border-radius: 12px; padding: 12px 14px;
 }
 .field input:focus, .field textarea:focus { outline: 3px solid var(--slate); outline-offset: 2px; border-color: var(--slate); }
 .field [aria-invalid="true"] { border-color: var(--clay-dark); border-width: 3px; }
@@ -221,12 +227,10 @@ main:focus { outline: none; }
 .footer-row { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
 .footer-row p { margin: 0; }
 
-/* Motion: gentle reveal-on-scroll, switched on by JavaScript and disabled for users who prefer less motion. */
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
-.js .reveal.in { opacity: 1; transform: none; }
+/* Motion: the only animations are the small button transitions and smooth anchor scrolling; both are switched off
+   for visitors who prefer reduced motion. Content is never hidden waiting for an animation. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
   .btn { transition: none; }
 }
 

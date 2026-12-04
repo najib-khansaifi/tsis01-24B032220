@@ -72,11 +72,13 @@
       </div>
       <div class="field">
         <label for="f-msg">Message</label>
-        <textarea id="f-msg" name="message" rows="6" required minlength="10" maxlength="1000" aria-describedby="e-msg"></textarea>
+        <textarea id="f-msg" name="message" rows="6" required minlength="10" maxlength="1000" aria-describedby="e-msg e-long"></textarea>
         <p class="error" id="e-msg" hidden>Please write a message of 10 to 1000 characters.</p>
+        <p class="error" id="e-long" hidden>This message is too long to send as an email link. Please shorten it, or write to the address above.</p>
       </div>
+      <div id="form-status" class="visually-hidden" role="status" aria-live="polite"></div>
       <button class="btn btn-primary" type="submit">Prepare email</button>
-      <p class="notice" id="form-ok" role="status" hidden>Your email app should open with the message ready. If it does not, write to me directly at the address above.</p>
+      <p class="notice" id="form-ok" hidden>Your email app should open with the message ready. If it does not, write to me directly at the address above.</p>
     </form>
   </section>
 

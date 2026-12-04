@@ -13,7 +13,6 @@
   "footer.copy": "© 2026 Saifi Najibullah",
   "footer.note": "Built with Claude as a Software Engineering course project at KBTU. No cookies, no tracking.",
   "footer.top": "Back to top",
-
   "home.title": "Saifi Najibullah | Information Systems student at KBTU",
   "home.desc": "Personal portfolio of Saifi Najibullah, a third-year Information Systems student at KBTU who wants to become a software engineer.",
   "home.hello": "Hello, I am",
@@ -30,7 +29,6 @@
   "home.c3.t": "Teaching",
   "home.c3.d": "I teach English and math at a learning center and have taught SAT, calculus and physics.",
   "home.more": "Read more",
-
   "edu.title": "Education | Saifi Najibullah",
   "edu.desc": "Education of Saifi Najibullah: KBTU Information Systems, Ariana Boys High School, teaching experience and selected subjects.",
   "edu.h1": "Education",
@@ -58,7 +56,6 @@
   "edu.s4.d": "Requirements, design, testing and AI-assisted development.",
   "edu.s5.h": "Basics of Information Systems",
   "edu.s5.d": "How information systems support organizations.",
-
   "port.title": "Projects | Saifi Najibullah",
   "port.desc": "Projects by Saifi Najibullah: the Viborithm music web app and this four-language portfolio website.",
   "port.h1": "Projects",
@@ -72,7 +69,6 @@
   "port.p2.note": "Plain HTML, CSS and JavaScript. No external libraries.",
   "port.p2.tech": "HTML, CSS, JavaScript, Claude",
   "port.built": "Built with",
-
   "about.title": "About me | Saifi Najibullah",
   "about.desc": "Achievements, interests, activities, languages and future plans of Saifi Najibullah.",
   "about.h1": "About me",
@@ -95,7 +91,6 @@
   "about.lang3": "English",
   "about.plan.h": "Future plans",
   "about.plan.d": "I want to become a software engineer at a leading technology company. To get there I plan to finish my Information Systems degree at KBTU, build more real projects, practise algorithms and keep teaching.",
-
   "contact.title": "Contact | Saifi Najibullah",
   "contact.desc": "Contact Saifi Najibullah by email or through a simple contact form, and read the privacy statement.",
   "contact.h1": "Contact",
@@ -110,6 +105,7 @@
   "contact.err.name": "Please enter your name (at least 2 characters).",
   "contact.err.email": "Please enter a valid email address.",
   "contact.err.msg": "Please write a message of 10 to 1000 characters.",
+  "contact.err.long": "This message is too long to send as an email link. Please shorten it, or write to the address above.",
   "contact.ok": "Your email app should open with the message ready. If it does not, write to me directly at the address above.",
   "contact.subject": "Message from your portfolio website",
   "contact.nojs": "This form needs JavaScript. Please use the email address above.",

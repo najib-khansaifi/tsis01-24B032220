@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant S as Web server (InfinityFree)
+    V->>B: Open site root /
+    B->>S: GET /index.html
+    S-->>B: Language chooser + chooser.js
+    alt language saved in localStorage
+        B->>B: chooser.js redirects to /ru/index.html
+    else first visit
+        V->>B: Click "Қазақша"
+        B->>S: GET /kk/index.html
+        S-->>B: Pre-translated page (lang=kk) + main.js
+        B->>B: main.js saves lang=kk in localStorage
+    end
+    V->>B: On /kk/education.html click "Русский"
+    B->>S: GET /ru/education.html
+    S-->>B: Same page in Russian (lang=ru, dir=ltr)
+    V->>B: Open Contact, fill form, press "Prepare email"
+    B->>B: main.js validates name, email, message
+    alt input invalid
+        B-->>V: Show translated error, focus first bad field
+    else input valid
+        B-->>V: Open own email app via mailto: (nothing sent to server)
+    end

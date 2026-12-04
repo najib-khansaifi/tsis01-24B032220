@@ -8,8 +8,10 @@ and writes a ready-to-upload site into dist/ :
     dist/<lang>/<page>.html  five pages x four languages (en, kk, ru, ps)
     dist/404.html, css/, js/, assets/, .htaccess, robots.txt, favicon.svg
 
-The build FAILS (exit code 1) if a dictionary has missing/extra/empty keys or a template
-placeholder cannot be resolved, so an untranslated string can never reach the live site.
+The build FAILS (exit code 1) if a dictionary has missing/extra/empty keys, if a string is written in
+the wrong script for its language (for example Russian pasted into the Kazakh file), or if a template
+placeholder cannot be resolved. It builds into a temporary folder and replaces dist/ only on success.
+It cannot judge translation QUALITY: kk/ru/ps text still needs a human reader.
 Standard library only.
 """
 import html
@@ -35,6 +37,13 @@ PAGES = [
 
 PLACEHOLDER = re.compile(r"\{\{([^{}]+)\}\}")
 
+CYRILLIC = re.compile(r"[\u0400-\u04FF]")
+ARABIC = re.compile(r"[\u0600-\u06FF]")
+KAZAKH_ONLY = set("әғқңөұүһі" + "ӘҒҚҢӨҰҮҺІ")      # letters that exist in Kazakh but not in Russian
+PASHTO_ONLY = set("ټډړښڼځڅږګېۍ")                  # letters used in Pashto but not in Dari/Arabic/Persian
+# Keys whose value may legitimately be Latin-only in every language (names, years, technology terms).
+LATIN_OK = {"site.name", "footer.copy", "edu.t1.when", "edu.t2.when", "port.p1.h", "port.p1.tech", "port.p2.tech"}
+
 
 def load_dictionaries():
     data = {}
@@ -56,6 +65,21 @@ def check_dictionaries(data):
         for key, value in d.items():
             if not isinstance(value, str) or not value.strip():
                 errors.append(f"{code}: empty value for {key}")
+                continue
+            if key in LATIN_OK:
+                continue
+            if code == "en" and (CYRILLIC.search(value) or ARABIC.search(value)):
+                errors.append(f"en: {key} contains non-English script")
+            if code in ("kk", "ru") and not CYRILLIC.search(value):
+                errors.append(f"{code}: {key} has no Cyrillic letters (wrong language?)")
+            if code == "ps" and not ARABIC.search(value):
+                errors.append(f"ps: {key} has no Arabic-script letters (wrong language?)")
+            if code == "ru" and any(ch in KAZAKH_ONLY for ch in value):
+                errors.append(f"ru: {key} contains Kazakh-only letters (Kazakh pasted into Russian?)")
+            if code == "kk" and len(value) >= 30 and not any(ch in KAZAKH_ONLY for ch in value):
+                errors.append(f"kk: {key} is long but has no Kazakh-only letters (Russian pasted into Kazakh?)")
+            if code == "ps" and len(value) >= 60 and not any(ch in PASHTO_ONLY for ch in value):   # short names/phrases may have none
+                errors.append(f"ps: {key} is long but has no Pashto-only letters (Dari/Arabic pasted into Pashto?)")
     return errors
 
 
@@ -100,16 +124,17 @@ def build():
         print("DICTIONARY ERRORS:\n  " + "\n  ".join(errors))
         return 1
 
-    if DIST.exists():
-        shutil.rmtree(DIST)
-    DIST.mkdir()
+    out_root = ROOT / ".dist-build"
+    if out_root.exists():
+        shutil.rmtree(out_root)
+    out_root.mkdir()
 
     partials = {p.stem: p.read_text(encoding="utf-8") for p in (SRC / "templates" / "partials").glob("*.html")}
     written = 0
 
     for code, direction in LANGS.items():
         t = data[code]
-        out_dir = DIST / code
+        out_dir = out_root / code
         out_dir.mkdir()
         for file_name, tpl_name, prefix, _nav in PAGES:
             template = (SRC / "templates" / f"{tpl_name}.html").read_text(encoding="utf-8")
@@ -128,23 +153,30 @@ def build():
                 page = render(template, ctx, partials)
             except KeyError as err:
                 print(f"UNRESOLVED PLACEHOLDER {err} in template {tpl_name}.html ({code})")
+                shutil.rmtree(out_root)
                 return 1
             (out_dir / f"{file_name}.html").write_text(page, encoding="utf-8")
             written += 1
 
     # Pages that are not translated through dictionaries
-    shutil.copy(SRC / "templates" / "root.html", DIST / "index.html")
-    shutil.copy(SRC / "templates" / "404.html", DIST / "404.html")
-    shutil.copytree(SRC / "css", DIST / "css")
-    shutil.copytree(SRC / "js", DIST / "js")
-    shutil.copytree(SRC / "assets", DIST / "assets")
+    shutil.copy(SRC / "templates" / "root.html", out_root / "index.html")
+    shutil.copy(SRC / "templates" / "404.html", out_root / "404.html")
+    shutil.copytree(SRC / "css", out_root / "css")
+    shutil.copytree(SRC / "js", out_root / "js")
+    shutil.copytree(SRC / "assets", out_root / "assets")
     for name in ("favicon.svg", ".htaccess", "robots.txt"):
-        shutil.copy(SRC / name, DIST / name)
+        shutil.copy(SRC / name, out_root / name)
 
-    leftovers = [p for p in DIST.rglob("*.html") if "{{" in p.read_text(encoding="utf-8")]
+    leftovers = [p for p in out_root.rglob("*.html") if "{{" in p.read_text(encoding="utf-8")]
     if leftovers:
         print("Unresolved '{{' left in:", [str(p) for p in leftovers])
+        shutil.rmtree(out_root)
         return 1
+
+    # Success: replace dist/ with the finished build in one step.
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    out_root.rename(DIST)
 
     print(f"OK: {written} translated pages ({len(LANGS)} languages x {len(PAGES)} pages) + chooser + 404 -> {DIST}")
     print(f"    {len(data['en'])} dictionary keys, identical in all {len(LANGS)} languages")

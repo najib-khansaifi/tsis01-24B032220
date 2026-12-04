@@ -1,0 +1,27 @@
+classDiagram
+    class BuildScript {
+        +load_dictionaries() dict
+        +check_dictionaries(data) list
+        +render(template, ctx, partials) str
+        +nav_html(lang, page, t) str
+        +switcher_html(lang, page, data) str
+        +build() int
+    }
+    class Dictionary {
+        +lang : str
+        +key : str
+        +value : str
+    }
+    class Template {
+        +name : str
+        +placeholders
+    }
+    class Page {
+        +lang : str
+        +dir : ltr|rtl
+        +title
+        +description
+    }
+    BuildScript --> Dictionary : validates 4x114 keys
+    BuildScript --> Template : renders
+    Template --> Page : 5 templates x 4 languages = 20

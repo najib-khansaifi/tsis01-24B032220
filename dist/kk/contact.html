@@ -72,17 +72,19 @@
       </div>
       <div class="field">
         <label for="f-msg">Хабарлама</label>
-        <textarea id="f-msg" name="message" rows="6" required minlength="10" maxlength="1000" aria-describedby="e-msg"></textarea>
+        <textarea id="f-msg" name="message" rows="6" required minlength="10" maxlength="1000" aria-describedby="e-msg e-long"></textarea>
         <p class="error" id="e-msg" hidden>10-нан 1000 таңбаға дейінгі хабарлама жазыңыз.</p>
+        <p class="error" id="e-long" hidden>Бұл хабарлама электрондық пошта сілтемесі арқылы жіберу үшін тым ұзын. Қысқартыңыз немесе жоғарыдағы мекенжайға жазыңыз.</p>
       </div>
+      <div id="form-status" class="visually-hidden" role="status" aria-live="polite"></div>
       <button class="btn btn-primary" type="submit">Хат дайындау</button>
-      <p class="notice" id="form-ok" role="status" hidden>Пошта қосымшаңыз хабарлама дайын күйінде ашылуы керек. Ашылмаса, жоғарыдағы мекенжай бойынша тікелей жазыңыз.</p>
+      <p class="notice" id="form-ok" hidden>Пошта қосымшаңыз хабарлама дайын күйінде ашылуы керек. Ашылмаса, жоғарыдағы мекенжай бойынша тікелей жазыңыз.</p>
     </form>
   </section>
 
   <section class="wrap section" aria-labelledby="priv-title">
     <div class="card privacy">
-      <h2 id="priv-title" class="h3">Құпиялылық туралы мәлімдеме</h2>
+      <h2 id="priv-title" class="h3">Құпиялылық саясаты</h2>
       <ul class="plain">
         <li>Мен тек өз атымды, суретімді, білімімді, қызығушылықтарымды және бір электрондық пошта мекенжайын жариялаймын.</li>
         <li>Телефон нөмірімді, үй мекенжайымды, бағаларымды және құжаттарымды жарияламаймын.</li>

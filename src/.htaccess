@@ -1,10 +1,12 @@
 # Apache settings for InfinityFree hosting (upload this file to htdocs/ together with the site).
 
-# Always use HTTPS
+# Use HTTPS. The redirect happens ONLY when the hosting proxy reports a plain-http request,
+# so if a header is missing nothing happens and a redirect loop is impossible.
+# If the live site ever shows "too many redirects", delete this block (the four lines below) and re-upload.
 RewriteEngine On
-RewriteCond %{HTTPS} !=on
-RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP:X-Forwarded-Proto} =http [OR]
+RewriteCond %{HTTP:CF-Visitor} '"scheme":"http"'
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301,QSA]
 
 # Correct encoding for Kazakh, Russian and Pashto text
 AddDefaultCharset UTF-8

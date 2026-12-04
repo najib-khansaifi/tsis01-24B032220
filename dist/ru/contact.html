@@ -72,17 +72,19 @@
       </div>
       <div class="field">
         <label for="f-msg">Сообщение</label>
-        <textarea id="f-msg" name="message" rows="6" required minlength="10" maxlength="1000" aria-describedby="e-msg"></textarea>
+        <textarea id="f-msg" name="message" rows="6" required minlength="10" maxlength="1000" aria-describedby="e-msg e-long"></textarea>
         <p class="error" id="e-msg" hidden>Напишите сообщение длиной от 10 до 1000 символов.</p>
+        <p class="error" id="e-long" hidden>Это сообщение слишком длинное для отправки через ссылку электронной почты. Сократите его или напишите на адрес выше.</p>
       </div>
+      <div id="form-status" class="visually-hidden" role="status" aria-live="polite"></div>
       <button class="btn btn-primary" type="submit">Подготовить письмо</button>
-      <p class="notice" id="form-ok" role="status" hidden>Ваше почтовое приложение должно открыться с готовым сообщением. Если этого не произошло, напишите мне напрямую по адресу выше.</p>
+      <p class="notice" id="form-ok" hidden>Ваше почтовое приложение должно открыться с готовым сообщением. Если этого не произошло, напишите мне напрямую по адресу выше.</p>
     </form>
   </section>
 
   <section class="wrap section" aria-labelledby="priv-title">
     <div class="card privacy">
-      <h2 id="priv-title" class="h3">Заявление о конфиденциальности</h2>
+      <h2 id="priv-title" class="h3">Политика конфиденциальности</h2>
       <ul class="plain">
         <li>Я публикую только своё имя, фото, образование, интересы и один адрес электронной почты.</li>
         <li>Я не публикую номер телефона, домашний адрес, оценки и документы.</li>

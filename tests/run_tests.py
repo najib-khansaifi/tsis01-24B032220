@@ -6,9 +6,12 @@ Default BASE_URL is http://localhost:8765 (serve dist/ with: python3 -m http.ser
 Results are written to docs/test-results.json and printed. Exit code 1 if any test fails.
 """
 import json
+import os
 import re
+import shutil
 import sys
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -17,7 +20,18 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8765").rstrip("/")
-CHROME = "/usr/bin/google-chrome"
+sys.path.insert(0, str(ROOT))
+import build as build_mod  # noqa: E402  (the build script's own dictionary checks are re-used and attacked below)
+
+
+def launch(p):
+    """Use $CHROME_PATH, any Chrome/Chromium on PATH, or Playwright's own Chromium."""
+    path = os.environ.get("CHROME_PATH") or shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+    kwargs = {"args": ["--no-sandbox"]}
+    if path:
+        kwargs["executable_path"] = path
+    return p.chromium.launch(**kwargs)
+
 LANGS = ["en", "kk", "ru", "ps"]
 PAGES = ["index", "education", "portfolio", "about", "contact"]
 RESULTS = []
@@ -47,7 +61,7 @@ def contrast(a, b):
 def main():
     dicts = {l: json.loads((ROOT / "src/content" / f"{l}.json").read_text(encoding="utf-8")) for l in LANGS}
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
+        browser = launch(p)
         ctx = browser.new_context(viewport={"width": 1280, "height": 900})
         page = ctx.new_page()
 
@@ -112,7 +126,8 @@ def main():
         for f in DIST.rglob("*.html"):
             if "{{" in f.read_text(encoding="utf-8"):
                 bad.append(f"placeholder left in {f.name}")
-        record("T04", f"All 4 dictionaries have the same {len(base_keys)} keys, none empty; no placeholders left in HTML", not bad, str(bad[:5]))
+        bad += build_mod.check_dictionaries(dicts)
+        record("T04", f"All 4 dictionaries have the same {len(base_keys)} keys, none empty, each string in the right script; no placeholders left in HTML", not bad, str(bad[:5]))
 
         # T05 translations really translated -----------------------------------------------------
         allowed_same = {"site.name", "footer.copy", "edu.t1.when", "edu.t2.when", "port.p1.h", "port.p1.tech", "port.p2.tech"}
@@ -136,7 +151,7 @@ def main():
 
         # T07 responsive: no horizontal scroll on phone / tablet / desktop -----------------------------
         bad = []
-        for w, h in [(375, 812), (768, 1024), (1440, 900)]:
+        for w, h in [(320, 640), (375, 812), (768, 1024), (1440, 900)]:
             c2 = browser.new_context(viewport={"width": w, "height": h})
             pg2 = c2.new_page()
             for l in LANGS:
@@ -145,8 +160,12 @@ def main():
                     sw = pg2.evaluate("document.documentElement.scrollWidth")
                     if sw > w + 1:
                         bad.append(f"{w}px {l}/{pg}: scrollWidth {sw}")
+                    if w == 320:   # 20 px gutters must survive: no card, button or field may run to the screen edge
+                        edge = pg2.evaluate("Array.from(document.querySelectorAll('.card,.btn,input,textarea')).filter(e => e.getBoundingClientRect().right > %d).length" % (w - 19))
+                        if edge:
+                            bad.append(f"{w}px {l}/{pg}: {edge} elements touch the right edge")
             c2.close()
-        record("T07", "No horizontal scrolling on 20 pages at 375, 768 and 1440 px wide", not bad, str(bad[:5]))
+        record("T07", "No horizontal scrolling and intact side margins on 20 pages at 320, 375, 768 and 1440 px wide", not bad, str(bad[:5]))
 
         # T08 mobile menu ------------------------------------------------------------------------------
         c3 = browser.new_context(viewport={"width": 375, "height": 812})
@@ -241,7 +260,34 @@ def main():
                 bad.append(f"{l}: mailto not prepared: {mt[:60]}")
             elif "%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82" not in mt:
                 bad.append(f"{l}: UTF-8 body not encoded")
-        record("T11", "Contact form validates (empty, short, bad email), shows translated errors, prepares UTF-8 mailto in all 4 languages", not bad, str(bad[:5]))
+            else:
+                subj = urllib.parse.parse_qs(urllib.parse.urlparse(mt).query).get("subject", [""])[0]
+                if subj != dicts[l]["contact.subject"]:
+                    bad.append(f"{l}: email subject not translated: {subj!r}")
+            # screen-reader live region: errors were announced after the empty submit (checked on a fresh page below)
+            page.goto(url(l, "contact"))
+            page.click("#contact-form button[type=submit]")
+            page.wait_for_timeout(200)
+            announced = page.inner_text("#form-status")
+            if dicts[l]["contact.err.name"] not in announced:
+                bad.append(f"{l}: live region did not announce errors: {announced!r}")
+            # long message: 400 Cyrillic letters = 2400 encoded characters -> must be refused with a translated error
+            page.goto(url(l, "contact"))
+            page.evaluate("window.__mailto = ''; document.addEventListener('mailto-prepared', e => { window.__mailto = e.detail; });")
+            page.fill("#f-name", "Ali"); page.fill("#f-email", "ali@example.com"); page.fill("#f-msg", "Я" * 400)
+            page.click("#contact-form button[type=submit]")
+            page.wait_for_timeout(200)
+            if page.evaluate("document.getElementById('e-long').hidden") or page.inner_text("#e-long").strip() != dicts[l]["contact.err.long"]:
+                bad.append(f"{l}: too-long message not refused with translated error")
+            if page.evaluate("window.__mailto") != "" or dicts[l]["contact.err.long"] not in page.inner_text("#form-status"):
+                bad.append(f"{l}: long message was sent or not announced")
+            # boundary: 1000 Latin characters fit comfortably and are accepted
+            page.fill("#f-msg", "a" * 1000)
+            page.click("#contact-form button[type=submit]", no_wait_after=True)
+            page.wait_for_timeout(200)
+            if not page.evaluate("window.__mailto").startswith("mailto:") or not page.evaluate("document.getElementById('e-long').hidden"):
+                bad.append(f"{l}: 1000-character Latin message wrongly refused")
+        record("T11", "Contact form validates (empty, short, bad email, too long once encoded), shows and announces translated errors, prepares a UTF-8 mailto with translated subject in all 4 languages", not bad, str(bad[:5]))
 
         # T12 accessibility basics ---------------------------------------------------------------------------------
         bad = []
@@ -270,15 +316,26 @@ def main():
             bad.append(f"skip link keyboard: {first}/{main_focus}")
         record("T12", "Accessibility: one h1, no heading jumps, labeled landmarks and inputs, skip link works by keyboard", not bad, str(bad[:4]))
 
-        # T13 colour contrast of the palette pairs actually used --------------------------------------------------------
-        pairs = {"text on ivory": ("#141413", "#FAF9F5"), "secondary text on ivory": ("#3D3D3A", "#FAF9F5"),
-                 "text on card": ("#141413", "#F0EEE6"), "secondary text on card": ("#3D3D3A", "#F0EEE6"),
-                 
-                 "button text on clay": ("#141413", "#D97757"), "ivory on slate (active nav)": ("#FAF9F5", "#141413"),
-                 "chip on blue": ("#141413", "#6A9BCC"), "chip on green": ("#141413", "#788C5D")}
-        low = {k: round(contrast(*v), 2) for k, v in pairs.items() if contrast(*v) < 4.5}
-        record("T13", "WCAG AA contrast (>= 4.5:1) for every text/background pair in the palette", not low,
-               f"below 4.5: {low}")
+        # T13 colour contrast, read from the real stylesheet (text 4.5:1, UI boundaries and focus 3:1) ---------------------------------------
+        css = (ROOT / "src/css/style.css").read_text(encoding="utf-8")
+        root_block = css.split("}")[0]
+        var = dict(re.findall(r"--([\w-]+):\s*(#[0-9A-Fa-f]{6})", root_block))
+        text_pairs = {"text on ivory": ("slate", "ivory"), "secondary text on ivory": ("text-2", "ivory"),
+                      "text on card": ("slate", "ivory-2"), "secondary text on card": ("text-2", "ivory-2"),
+                      "button text on clay": ("slate", "clay"), "active nav (ivory on slate)": ("ivory", "slate"),
+                      "chip on blue": ("slate", "blue"), "chip on green": ("slate", "green")}
+        ui_pairs = {"input border on field": ("muted", "ivory"), "focus outline on ivory": ("slate", "ivory"),
+                    "focus outline on card": ("slate", "ivory-2")}
+        low = {k: round(contrast(var[a], var[b]), 2) for k, (a, b) in text_pairs.items() if contrast(var[a], var[b]) < 4.5}
+        low.update({k: round(contrast(var[a], var[b]), 2) for k, (a, b) in ui_pairs.items() if contrast(var[a], var[b]) < 3.0})
+        page.goto(url("en", "contact"))
+        border = page.evaluate("getComputedStyle(document.getElementById('f-name')).borderTopColor")
+        h = var["muted"].lstrip("#")
+        expected = "rgb(%d, %d, %d)" % tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+        if border != expected:
+            low["input border really uses --muted"] = f"{border} != {expected}"
+        record("T13", "WCAG AA contrast from the real CSS: text >= 4.5:1, input borders and focus outline >= 3:1, and the input border really uses that colour",
+               not low, f"failing: {low}")
 
         # T14 titles / descriptions unique per page ---------------------------------------------------------------------
         bad = []
@@ -335,7 +392,9 @@ def main():
         if im.getexif() or "exif" in im.info:
             bad.append("photo contains EXIF/GPS metadata")
         emails = set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", " ".join(f.read_text(encoding="utf-8") for f in DIST.rglob("*.js"))))
-        record("T17", "Privacy: no phone, student ID or address published; photo has no EXIF/GPS; email never written in full in HTML", not bad,
+        if emails:
+            bad.append(f"full email address written in JavaScript: {sorted(emails)}")
+        record("T17", "Privacy: no phone, student ID or address published; photo has no EXIF/GPS; the full email address is not written in any script", not bad,
                str(bad))
 
         # T18 security: no inline script/style/handlers, CSP present, no secrets --------------------------------------------------
@@ -394,13 +453,19 @@ def main():
         record("T20", "Chooser shows 4 language cards, remembers the choice, and ?choose shows the cards again", cards == 4 and redirected and stays,
                f"cards={cards} redirected={redirected} stays={stays}")
 
-        # T21 reduced motion respected -----------------------------------------------------------------------------------------------------
+        # T21 reduced motion respected ----------------------------------------------------------------------------------------------------
         c7 = browser.new_context(reduced_motion="reduce")
         rp = c7.new_page()
         rp.goto(url("en", "index"))
-        opacity = rp.evaluate("getComputedStyle(document.querySelector('.card')).opacity")
+        reduced = rp.evaluate("getComputedStyle(document.documentElement).scrollBehavior")
         c7.close()
-        record("T21", "prefers-reduced-motion: cards are fully visible with no reveal animation", opacity == "1", f"opacity={opacity}")
+        c7b = browser.new_context(reduced_motion="no-preference")
+        np_ = c7b.new_page()
+        np_.goto(url("en", "index"))
+        normal = np_.evaluate("getComputedStyle(document.documentElement).scrollBehavior")
+        c7b.close()
+        record("T21", "prefers-reduced-motion switches smooth scrolling off (and it is on for everyone else)", reduced == "auto" and normal == "smooth",
+               f"reduced={reduced} normal={normal}")
 
         # T22 RTL layout for Pashto ----------------------------------------------------------------------------------------------------------
         page.goto(url("ps", "index"))
@@ -427,6 +492,76 @@ def main():
                     if " ".join(dicts[l][k].split()) not in body:
                         bad.append(f"{l}/{pg}: {k}")
         record("T23", "All required website content (education, subjects, achievements, hobbies, activities, plans, projects, privacy) is visible on its page in all 4 languages", not bad, str(bad[:5]))
+
+        # T24 anchor jumps are not hidden under the header ---------------------------------------------------------------------------
+        bad = []
+        for w, h in [(375, 812), (1024, 700), (1280, 900)]:
+            c8 = browser.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")
+            ap = c8.new_page()
+            for l in LANGS:
+                ap.goto(url(l, "index"))
+                ap.click('a[href="education.html#teaching"]')
+                ap.wait_for_load_state()
+                ap.wait_for_timeout(150)
+                top = ap.evaluate("document.getElementById('teach-title').getBoundingClientRect().top")
+                hdr = ap.evaluate("(() => { const h = document.querySelector('.site-header'); return getComputedStyle(h).position === 'sticky' ? h.getBoundingClientRect().bottom : 0; })()")
+                if top < 0 or top < hdr - 1:
+                    bad.append(f"{w}px {l}: heading top {top:.0f} under header bottom {hdr:.0f}")
+            c8.close()
+        record("T24", "Anchor link 'Read more' -> #teaching lands with the heading visible (phone, small laptop, desktop; 4 languages)", not bad, str(bad[:4]))
+
+        # T25 content is never hidden waiting for an animation: fully visible at first paint, on screen and in print ---------------------------
+        sel = "Array.from(document.querySelectorAll('.card,.checklist li,.plan,.timeline li,.hero-text,.portrait')).map(e => +getComputedStyle(e).opacity)"
+        worst = {"screen": 1.0, "print": 1.0}
+        for attempt in range(6):          # the old scroll-reveal bug was intermittent, so repeat on fresh page loads
+            c9 = browser.new_context(viewport={"width": 1280, "height": 700})
+            pp = c9.new_page()
+            pp.goto(url("en", "about" if attempt % 2 else "index"))
+            worst["screen"] = min(worst["screen"], min(pp.evaluate(sel)))     # read immediately after load: no waiting for fades
+            pp.emulate_media(media="print")
+            worst["print"] = min(worst["print"], min(pp.evaluate(sel)))
+            c9.close()
+        record("T25", "Every card and text block is fully opaque immediately after load, on screen and in print (6 fresh loads)",
+               worst["screen"] >= 0.99 and worst["print"] >= 0.99, f"lowest opacity seen: {worst}")
+
+        # T26 short or zoomed screen: header scrolls away and the open menu stays reachable -------------------------------------------
+        c10 = browser.new_context(viewport={"width": 320, "height": 256})
+        sp = c10.new_page()
+        sp.goto(url("ru", "index"))
+        pos = sp.evaluate("getComputedStyle(document.querySelector('.site-header')).position")
+        sp.click(".menu-btn")
+        last = sp.locator("#site-nav a").last
+        last.scroll_into_view_if_needed()
+        box = last.bounding_box()
+        c10.close()
+        record("T26", "At 320x256 (about 400% zoom) the header is not sticky and the last menu item can be scrolled into view",
+               pos not in ("sticky", "fixed") and box and 0 <= box["y"] and box["y"] + box["height"] <= 257, f"position={pos} box={box}")
+
+        # T27 .htaccess rules (static check: Apache cannot be run here, so this is a limited test) ---------------------------------------
+        ht = (DIST / ".htaccess").read_text(encoding="utf-8")
+        err_doc = re.search(r"ErrorDocument 404 (/\S+)", ht)
+        problems = []
+        if "!=on" in ht or "!=https" in ht:
+            problems.append("redirect condition can loop when the proxy sets no HTTPS variable")
+        if "X-Forwarded-Proto} =http" not in ht or "QSA" not in ht:
+            problems.append("explicit http condition or QSA flag missing")
+        if not err_doc or not (DIST / err_doc.group(1).lstrip("/")).exists():
+            problems.append("ErrorDocument target missing in dist/")
+        if "AddDefaultCharset UTF-8" not in ht or "Options -Indexes" not in ht:
+            problems.append("charset or directory-listing rule missing")
+        record("T27", ".htaccess: loop-safe HTTPS redirect with query string kept, 404 page exists, UTF-8 and no folder listing (static check only)", not problems, str(problems))
+
+        # T28 the build's language check really catches a wrong-language string (negative test) -----------------------------------------
+        import copy
+        tampered = copy.deepcopy(dicts)
+        tampered["kk"]["home.intro"] = dicts["ru"]["home.intro"]          # Russian pasted into the Kazakh file
+        tampered["ps"]["about.plan.d"] = "من می‌خواهم مهندس نرم‌افزار شوم و در شرکت‌های بزرگ کار کنم و بیشتر یاد بگیرم."  # Dari instead of Pashto
+        tampered["ru"]["nav.home"] = "Басты бет"                           # Kazakh-only wording is allowed, but a Kazakh letter is not:
+        tampered["ru"]["nav.education"] = "Білім"                          # 'і' exists in Kazakh, not Russian
+        found = build_mod.check_dictionaries(tampered)
+        expect = ["kk: home.intro", "ps: about.plan.d", "ru: nav.education"]
+        missed = [e for e in expect if not any(f.startswith(e) for f in found)]
+        record("T28", "Negative test: the build rejects Russian in the Kazakh file, Dari in the Pashto file and Kazakh letters in the Russian file", not missed, f"not detected: {missed}")
 
         browser.close()
 
