@@ -1,0 +1,23 @@
+{
+  "student_id": "24B032220",
+  "full_name": "Saifi Najibullah",
+  "group": "Tue, 16 - 19",
+  "site_url": "https://",
+  "repo_url": "https://github.com/najib-khansaifi/tsis01-24B032220",
+  "release_tag": "v1.0",
+  "vibe_platform": "Claude",
+  "vibe_project_url": "https://claude.ai/",
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "has_auth": false,
+  "known_limitations": [
+    "Kazakh, Russian and Pashto texts were drafted by AI and need proofreading by native speakers.",
+    "The sentence about teaching at a learning center is the owner's statement and is not in the education timeline.",
+    "Automated tests (31) ran in Chromium only; Firefox and Safari were not tested.",
+    "The contact form opens the visitor's mail app (mailto) with no delivery confirmation; encoded links over 2000 characters are refused.",
+    "Free hosting: limited control of HTTP headers, no uptime guarantee."
+  ]
+}

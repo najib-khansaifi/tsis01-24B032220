@@ -1,0 +1,2 @@
+Repository: https://github.com/najib-khansaifi/tsis01-24B032220
+Vibe platform project: https://claude.ai/ (Claude, model Claude Sonnet 5.5; the project was built in Claude chats, not on a hosted vibe-coding platform)

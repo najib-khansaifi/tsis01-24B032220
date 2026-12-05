@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{@lang}}" dir="{{@dir}}">
+<head>
+{{>head}}
+</head>
+<body class="page-about">
+{{>header}}
+<main id="main" tabindex="-1">
+  <div class="wrap page-head">
+    <h1>{{about.h1}}</h1>
+    <p class="lead">{{about.lead}}</p>
+  </div>
+
+  <section class="wrap section" aria-labelledby="ach-title">
+    <h2 id="ach-title">{{about.ach.h}}</h2>
+    <ul class="checklist">
+      <li>{{about.ach1}}</li>
+      <li>{{about.ach2}}</li>
+      <li>{{about.ach3}}</li>
+    </ul>
+  </section>
+
+  <section class="wrap section two-col">
+    <div class="card" aria-labelledby="int-title">
+      <h2 id="int-title" class="h3">{{about.int.h}}</h2>
+      <ul class="plain">
+        <li>{{about.int1}}</li>
+        <li>{{about.int2}}</li>
+        <li>{{about.int3}}</li>
+      </ul>
+    </div>
+    <div class="card" data-section="activities" aria-labelledby="act-title">
+      <h2 id="act-title" class="h3">{{about.act.h}}</h2>
+      <ul class="plain">
+        <li>{{about.act1}}</li>
+        <li>{{about.act2}}</li>
+        <li>{{about.act3}}</li>
+      </ul>
+    </div>
+    <div class="card" aria-labelledby="lang-title">
+      <h2 id="lang-title" class="h3">{{about.lang.h}}</h2>
+      <ul class="plain">
+        <li>{{about.lang1}}</li>
+        <li>{{about.lang2}}</li>
+        <li>{{about.lang3}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section" data-section="plans" aria-labelledby="plan-title">
+    <h2 id="plan-title">{{about.plan.h}}</h2>
+    <p class="plan">{{about.plan.d}}</p>
+  </section>
+</main>
+{{>footer}}
+</body>
+</html>

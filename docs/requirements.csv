@@ -1,0 +1,52 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,"The home page shows the owner's name, photo (with alt text), role, a short introduction and links to Education and Contact.",high,1
+FR-02,FR,,"The Education page presents KBTU, the major (Information Systems), the study year, and the previous high school (Ariana Boys High School, Afghan Turk Maarif Schools).",high,1
+FR-03,FR,,The Education page shows teaching experience as a timeline.,medium,1
+FR-04,FR,,The Education page lists selected subjects with accurate one-sentence descriptions.,high,1
+FR-05,FR,,The Projects page describes projects and links only to material that is safe to publish.,high,1
+FR-06,FR,,"The About page lists achievements, interests, activities, spoken languages and future plans.",high,1
+FR-07,FR,,"The Contact page offers the email address and a form (name, email, message) that validates input and opens the visitor's own email app with the message prepared.",high,1
+FR-08,FR,,A privacy statement explains what is and is not published.,high,1
+FR-09,FR,,"All essential content, navigation labels, buttons, validation messages and page metadata exist in English, Kazakh, Russian and Pashto.",high,1
+FR-10,FR,,A language switcher is available on every page and keeps the visitor on the same page; the choice is remembered in the browser.,high,1
+FR-11,FR,,Pashto pages are displayed right-to-left.,high,1
+FR-12,FR,,A friendly 404 page links back to the site in every language.,medium,2
+NFR-01,NFR,,Responsiveness: Pages work without horizontal scrolling from 320 px (phone) to 1440 px (desktop); navigation collapses into a menu on phones.,high,1
+NFR-02,NFR,,Usability: Every page is reachable in at most one click from the header; the current page and current language are marked.,high,1
+NFR-03,NFR,,"Accessibility: Semantic HTML, one h1 per page, labelled landmarks and form fields, alt text, skip link, visible keyboard focus, text contrast of at least 4.5:1 (WCAG 2.1 AA), reduced-motion support.",high,2
+NFR-04,NFR,,"Privacy: No phone number, home address, grades, documents or student ID on the pages; photo without EXIF/GPS; no cookies, analytics or third-party requests.",high,1
+NFR-05,NFR,,Security: HTTPS only; Content-Security-Policy on every page with no inline scripts or styles; input validation in the form; email address not written in full in the HTML; no secrets in the repository.,high,2
+NFR-06,NFR,,Performance: Each page below 300 KB in total; no external libraries or fonts.,high,1
+NFR-07,NFR,,"Maintainability: Content separated from presentation (JSON dictionaries + templates); the build fails when any translation is missing; repository documents commands and conventions (README.md, AGENTS.md).",high,1
+NFR-08,NFR,,"Compatibility: Current Chrome, Edge, Firefox and Safari; the site stays readable and navigable with JavaScript disabled.",medium,1
+NFR-09,NFR,,"Visual identity: Only colours used in Claude's own interface (ivory, slate, clay orange, plus its blue and green accents).",medium,1
+US-01,US,FR-01,As a recruiter I want to see who Saifi is within seconds so that I can decide whether to read more.,high,1
+US-02,US,FR-09,As a Kazakh- or Russian-speaking visitor I want to read everything in my language.,high,1
+US-03,US,FR-11,As a Pashto reader I want the site laid out right-to-left.,high,1
+US-04,US,NFR-01,As a phone user I want to navigate comfortably.,high,1
+US-05,US,FR-07,As a visitor I want to contact Saifi without exposing my data to a third-party service.,high,1
+US-06,US,NFR-03,As a keyboard or screen-reader user I want an accessible site.,high,2
+US-07,US,NFR-04,As the owner I want to be sure nothing private is published.,high,1
+US-08,US,FR-12,As a visitor who mistyped a URL I want to find my way back.,high,1
+AC-01,AC,US-01,"Given I open the English home page, When it loads, Then I see his name, role, introduction, a photo with alt text, and buttons to Education and Contact.",high,1
+AC-02,AC,US-01,"Given I open the Education page, When it loads, Then I see KBTU with the major and study year, the high school, the teaching timeline and five subjects with descriptions.",high,1
+AC-03,AC,US-02,"Given I choose Қазақша or Русский, When any page loads, Then all visible text, the page title and the description are in that language and no English sentence remains (except names and technology terms).",high,1
+AC-04,AC,US-02,"Given I am on any page, When I click another language, Then I land on the same page in that language.",high,1
+AC-05,AC,US-03,"Given I open a Pashto page, Then lang=""ps"" and dir=""rtl"" are declared and the layout is mirrored.",high,1
+AC-06,AC,US-03,"Given I open a Pashto page, Then Arabic-script text is shaped and readable (checked visually in screenshots).",high,1
+AC-07,AC,US-04,"Given a 375 px wide screen, When any page loads, Then there is no horizontal scrolling.",high,1
+AC-08,AC,US-04,"Given a phone screen, When I press Menu, Then the navigation opens and aria-expanded is true; When I press Escape, Then it closes.",high,1
+AC-09,AC,US-05,"Given I submit the form empty, with a 9-character message or with an invalid email, Then I see an error in my language and focus moves to the first wrong field.",high,1
+AC-10,AC,US-05,"Given valid input, When I press the button, Then my email app opens with the recipient, subject and UTF-8 message prepared.",high,1
+AC-11,AC,US-05,"Given I read the HTML source, Then the full email address does not appear as one string (it is split and joined by JavaScript; this is basic scraper resistance, not strong protection).",high,1
+AC-12,AC,US-06,"Given I press Tab on a page, Then the first stop is a ""skip to content"" link that moves focus to the main content; each page has one h1, labelled navigation landmarks and labelled form fields.",high,2
+AC-13,AC,US-06,"Given any text/background colour pair in the design, Then the contrast ratio is at least 4.5:1.",high,2
+AC-14,AC,US-07,"Given all published files, When scanned, Then no phone number, student ID or address is found and the photo has no EXIF/GPS data.",high,1
+AC-15,AC,US-07,"Given any page loads, Then no request goes to a third-party domain, no inline script/style exists and a Content-Security-Policy is present.",high,2
+AC-16,AC,US-08,"Given I open a missing URL on the live site, Then I see the 404 page with links to all four languages.",high,1
+AC-17,AC,US-06,the site stays usable without JavaScript,medium,2
+AC-18,AC,US-06,reduced-motion preference disables animations,medium,2
+AC-19,AC,US-02,the chosen language is remembered,medium,2
+AC-20,AC,US-01,every page has a unique translated title and description,medium,2
+AC-21,AC,US-02,all required content is present on each page in each language,medium,2
+AC-22,AC,US-02,"every page has language buttons data-testid=""lang-kk"", lang-ru, lang-en that change <html lang>, and content blocks are marked with data-section (intro, education, subjects, activities, projects, plans, contact, privacy) so that the course's automated checker can find them",medium,2

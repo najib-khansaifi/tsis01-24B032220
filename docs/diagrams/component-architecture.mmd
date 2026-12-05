@@ -1,12 +1,12 @@
 flowchart LR
     subgraph Source["Source (repository)"]
         T["Templates: home, education, portfolio, about, contact + partials head, header, footer"]
-        D["Dictionaries: en.json, kk.json, ru.json, ps.json (114 keys each)"]
+        D["Dictionaries: en.json, kk.json, ru.json, ps.json (115 keys each)"]
         CSS["style.css (Claude palette tokens)"]
         JS["main.js (menu, form, language memory) / chooser.js"]
     end
-    B["build.py (checks keys, renders pages)"]
-    subgraph Dist["dist/ (uploaded to htdocs)"]
+    B["tools/build.py (checks keys, renders pages)"]
+    subgraph Dist["src/ (uploaded to htdocs)"]
         Pages["20 pre-rendered pages + chooser + 404"]
         Assets["css, js, photo, favicon, .htaccess"]
     end

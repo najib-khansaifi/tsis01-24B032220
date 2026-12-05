@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{@lang}}" dir="{{@dir}}">
+<head>
+{{>head}}
+</head>
+<body class="page-portfolio">
+{{>header}}
+<main id="main" tabindex="-1">
+  <div class="wrap page-head">
+    <h1>{{port.h1}}</h1>
+    <p class="lead">{{port.lead}}</p>
+  </div>
+
+  <section class="wrap section" data-section="projects" aria-label="{{port.h1}}">
+    <div class="cards cards-2">
+      <article class="card">
+        <h2 class="h3">{{port.p1.h}}</h2>
+        <p>{{port.p1.d}}</p>
+        <p class="muted">{{port.p1.note}}</p>
+        <p class="tech"><span class="tech-label">{{port.built}}:</span> <span class="chip chip-blue" dir="ltr">{{port.p1.tech}}</span></p>
+      </article>
+      <article class="card">
+        <h2 class="h3">{{port.p2.h}}</h2>
+        <p>{{port.p2.d}}</p>
+        <p class="muted">{{port.p2.note}}</p>
+        <p class="tech"><span class="tech-label">{{port.built}}:</span> <span class="chip chip-green" dir="ltr">{{port.p2.tech}}</span></p>
+      </article>
+    </div>
+  </section>
+</main>
+{{>footer}}
+</body>
+</html>

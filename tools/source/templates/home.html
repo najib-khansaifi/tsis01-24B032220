@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{@lang}}" dir="{{@dir}}">
+<head>
+{{>head}}
+</head>
+<body class="page-home">
+{{>header}}
+<main id="main" tabindex="-1">
+  <section class="hero wrap" data-section="intro" aria-labelledby="hero-title">
+    <figure class="portrait">
+      <img src="../assets/najib.jpg" width="640" height="640" alt="{{home.photo.alt}}">
+    </figure>
+    <div class="hero-text">
+      <p class="eyebrow">{{home.hello}}</p>
+      <h1 id="hero-title">{{site.name}}</h1>
+      <p class="role">{{home.role}}</p>
+      <p class="lead">{{home.intro}}</p>
+      <p class="actions">
+        <a class="btn btn-primary" href="education.html">{{home.cta.edu}}</a>
+        <a class="btn btn-secondary" href="contact.html">{{home.cta.contact}}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="glance-title">
+    <h2 id="glance-title">{{home.glance}}</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>{{home.c1.t}}</h3>
+        <p>{{home.c1.d}}</p>
+        <p><a class="more" href="education.html">{{home.more}}</a></p>
+      </article>
+      <article class="card">
+        <h3>{{home.c2.t}}</h3>
+        <p>{{home.c2.d}}</p>
+        <p><a class="more" href="about.html">{{home.more}}</a></p>
+      </article>
+      <article class="card">
+        <h3>{{home.c3.t}}</h3>
+        <p>{{home.c3.d}}</p>
+        <p><a class="more" href="education.html#teaching">{{home.more}}</a></p>
+      </article>
+    </div>
+  </section>
+</main>
+{{>footer}}
+</body>
+</html>
