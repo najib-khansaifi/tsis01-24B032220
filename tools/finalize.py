@@ -18,7 +18,7 @@ LIMITS = ["Kazakh, Russian and Pashto texts were drafted by AI and need proofrea
     "release_tag": "v1.0", "vibe_platform": "Claude", "vibe_project_url": "https://claude.ai/",
     "languages": ["kk", "ru", "en"], "has_auth": False, "known_limitations": LIMITS}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 (R / "submission" / "02_Source.txt").write_text(f"Repository: {repo or 'https://github.com/<username>/tsis01-24B032220'}\nVibe platform project: https://claude.ai/ (Claude, model Claude Sonnet 5.5; the project was built in Claude chats, not on a hosted vibe-coding platform)\n", encoding="utf-8")
-(R / "submission" / "04_Demo.txt").write_text(f"URL: {site or 'https://'}\nCommit: v1.0\nTest credentials: not required (the site has no login)\nKnown limitations:\n" + "\n".join("- " + x for x in LIMITS) + "\n", encoding="utf-8")
+(R / "submission" / "04_Demo.txt").write_text(f"URL: {site or 'https://'}\nCommit: v1.0\nTest credentials: not required (the site has no login)\nKnown limitations:\n" + "\n".join("- " + x for x in LIMITS) + "\n" + ("Manual test: " + L["manual_test"] + "\n" if L.get("manual_test") else ""), encoding="utf-8")
 live = bool(site)
 shots = "\n".join(f"![{p}]({Path(p).name if False else p})" for p in L["screenshots"]) or "No live-site screenshots yet."
 (R / "docs/06_deployment.md").write_text(f"""# Deployment and launch

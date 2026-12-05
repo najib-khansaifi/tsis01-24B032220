@@ -5,7 +5,7 @@
   "site_url": "https://najibullah-portfolio.gt.tc",
   "repo_url": "https://github.com/najib-khansaifi/tsis01-24B032220",
   "date": "2026-12-05",
-  "hosted_result": "On the live site I opened the English, Russian, Kazakh and Pashto pages. The Kazakh and Russian letters displayed correctly and Pashto ran right to left. I tested the empty contact form (translated error messages in English and Russian), a wrong address (the four-language 404 page), the phone layout, and the http:// address, which went to the https:// address. I did not test on the live site whether the mail application opens, nor Firefox or Safari.",
+  "hosted_result": "On the live site I opened the English, Russian, Kazakh and Pashto pages. The Kazakh and Russian letters displayed correctly and Pashto ran right to left. I tested the empty contact form (translated error messages in English and Russian), a wrong address (the four-language 404 page), the phone layout, and the http:// address, which went to the https:// address. I did not test on the live site whether the mail application opens, nor Firefox or Safari. A friend also tested the live site on an iPhone 14 and reported that all pages worked and that the Kazakh and Pashto translations read well.",
   "screenshots": [
     "docs/evidence/live/live-en-home.png",
     "docs/evidence/live/live-ru-home.png",
@@ -68,5 +68,6 @@
       "NOT TESTED",
       "-"
     ]
-  ]
+  ],
+  "manual_test": "Tested on 2026-12-06 by a friend (Khan I.) on an iPhone 14, live HTTPS site."
 }

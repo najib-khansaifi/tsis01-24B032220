@@ -37,18 +37,14 @@ Browser compatibility: automation ran in Chromium only. Firefox and Safari were 
 
 ## Manual user testing
 
-**Status: not yet performed.** A manual test with at least one other person on the live site is still required. Tasks for the tester:
+Tester: Khan I. (a friend; surname shortened for privacy) · date 2026-12-06 · device/browser: iPhone 14; browser not recorded
 
-| # | Task | Result | Problem seen | Correction made |
-|---|---|---|---|---|
-| 1 | Open the site, choose Қазақша; read the home page | | | |
-| 2 | Switch to Русский, then English, from the Education page | | | |
-| 3 | Switch to پښتو; text reads right to left | | | |
-| 4 | Find the high school and the five subjects | | | |
-| 5 | Open Contact, press the send button empty; read the error | | | |
-| 6 | Type a valid message; the email app should open | | | |
-| 7 | Open a wrong address (/nothing) and use the way home | | | |
-| 8 | Use the phone menu | | | |
+| Task | Result | Problem seen | Correction |
+|---|---|---|---|
+| Open the live site and browse all pages | PASS (reported verbally) | none reported | none needed |
+| Read the Kazakh and Pashto versions | PASS (reported verbally) | none reported; tester said the translations read well | none needed (a formal native proofread is still recommended) |
+
+Tester comment: All pages are working; the Kazakh and Pashto translations are very good. (Summary given to the owner verbally and written down by the owner; individual tasks such as the menu, the contact form and the 404 page were not recorded separately.)
 
 ## Checks on the live site (https://najibullah-portfolio.gt.tc, 2026-12-05)
 

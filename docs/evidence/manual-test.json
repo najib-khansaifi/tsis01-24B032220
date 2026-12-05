@@ -1,0 +1,20 @@
+{
+  "tester": "Khan I. (a friend; surname shortened for privacy)",
+  "date": "2026-12-06",
+  "device": "iPhone 14; browser not recorded",
+  "rows": [
+    [
+      "Open the live site and browse all pages",
+      "PASS (reported verbally)",
+      "none reported",
+      "none needed"
+    ],
+    [
+      "Read the Kazakh and Pashto versions",
+      "PASS (reported verbally)",
+      "none reported; tester said the translations read well",
+      "none needed (a formal native proofread is still recommended)"
+    ]
+  ],
+  "comment": "All pages are working; the Kazakh and Pashto translations are very good. (Summary given to the owner verbally and written down by the owner; individual tasks such as the menu, the contact form and the 404 page were not recorded separately.)"
+}

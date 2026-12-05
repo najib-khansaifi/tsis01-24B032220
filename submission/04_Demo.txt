@@ -7,3 +7,4 @@ Known limitations:
 - Automated tests (31) ran in Chromium only; Firefox and Safari were not tested.
 - The contact form opens the visitor's mail app (mailto) with no delivery confirmation; encoded links over 2000 characters are refused.
 - Free hosting: limited control of HTTP headers, no uptime guarantee.
+Manual test: Tested on 2026-12-06 by a friend (Khan I.) on an iPhone 14, live HTTPS site.

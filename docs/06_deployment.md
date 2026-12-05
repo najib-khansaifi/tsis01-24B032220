@@ -9,7 +9,7 @@
 https://najibullah-portfolio.gt.tc
 
 ## Release tag
-`v1.0`; final commit: `ab52906` (the full 40-character SHA of the tag is given in the submission form: `git rev-parse v1.0`).
+`v1.0`; final commit: `f716860` (the full 40-character SHA of the tag is given in the submission form: `git rev-parse v1.0`).
 
 ## Launch date
 2026-12-05
@@ -25,7 +25,7 @@ https://najibullah-portfolio.gt.tc
 ![docs/evidence/live/live-404.png](docs/evidence/live/live-404.png)
 
 ## Checks on hosted site
-On the live site I opened the English, Russian, Kazakh and Pashto pages. The Kazakh and Russian letters displayed correctly and Pashto ran right to left. I tested the empty contact form (translated error messages in English and Russian), a wrong address (the four-language 404 page), the phone layout, and the http:// address, which went to the https:// address. I did not test on the live site whether the mail application opens, nor Firefox or Safari.
+On the live site I opened the English, Russian, Kazakh and Pashto pages. The Kazakh and Russian letters displayed correctly and Pashto ran right to left. I tested the empty contact form (translated error messages in English and Russian), a wrong address (the four-language 404 page), the phone layout, and the http:// address, which went to the https:// address. I did not test on the live site whether the mail application opens, nor Firefox or Safari. A friend also tested the live site on an iPhone 14 and reported that all pages worked and that the Kazakh and Pashto translations read well.
 
 ## Hosting limitations
 Free InfinityFree plan with a free subdomain (najibullah-portfolio.gt.tc): limited control of HTTP headers (so the Content-Security-Policy is a meta tag), no uptime guarantee, a new address can take time to become reachable everywhere (InfinityFree warns of up to 72 hours of DNS caching).
