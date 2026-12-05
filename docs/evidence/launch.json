@@ -2,10 +2,71 @@
   "student_id": "24B032220",
   "full_name": "Saifi Najibullah",
   "group": "Tue, 16 - 19",
-  "site_url": "",
+  "site_url": "https://najibullah-portfolio.gt.tc",
   "repo_url": "https://github.com/najib-khansaifi/tsis01-24B032220",
-  "date": "",
-  "hosted_result": "",
-  "screenshots": [],
-  "limits": ""
+  "date": "2026-12-05",
+  "hosted_result": "On the live site I opened the English, Russian, Kazakh and Pashto pages. The Kazakh and Russian letters displayed correctly and Pashto ran right to left. I tested the empty contact form (translated error messages in English and Russian), a wrong address (the four-language 404 page), the phone layout, and the http:// address, which went to the https:// address. I did not test on the live site whether the mail application opens, nor Firefox or Safari.",
+  "screenshots": [
+    "docs/evidence/live/live-en-home.png",
+    "docs/evidence/live/live-ru-home.png",
+    "docs/evidence/live/live-kk-home.png",
+    "docs/evidence/live/live-kk-education.png",
+    "docs/evidence/live/live-ps-education.png",
+    "docs/evidence/live/live-en-contact-errors.png",
+    "docs/evidence/live/live-ru-contact-errors.png",
+    "docs/evidence/live/live-404.png"
+  ],
+  "limits": "Free InfinityFree plan with a free subdomain (najibullah-portfolio.gt.tc): limited control of HTTP headers (so the Content-Security-Policy is a meta tag), no uptime guarantee, a new address can take time to become reachable everywhere (InfinityFree warns of up to 72 hours of DNS caching).",
+  "live_rows": [
+    [
+      "Open the HTTPS address and the language chooser",
+      "PASS",
+      "live-en-home.png"
+    ],
+    [
+      "Russian home page: Cyrillic displays correctly",
+      "PASS",
+      "live-ru-home.png"
+    ],
+    [
+      "Kazakh home and education pages: Kazakh letters display correctly",
+      "PASS",
+      "live-kk-home.png, live-kk-education.png"
+    ],
+    [
+      "Pashto education page: text and menu run right to left",
+      "PASS",
+      "live-ps-education.png"
+    ],
+    [
+      "Contact form, empty submit: translated errors (English, Russian)",
+      "PASS",
+      "live-en-contact-errors.png, live-ru-contact-errors.png"
+    ],
+    [
+      "Wrong address shows the four-language 404 page",
+      "PASS",
+      "live-404.png"
+    ],
+    [
+      "Phone layout works",
+      "PASS",
+      "reported by the owner, no screenshot"
+    ],
+    [
+      "http:// address redirects to https://",
+      "PASS",
+      "reported by the owner, no screenshot"
+    ],
+    [
+      "Contact form opens the mail application",
+      "NOT TESTED",
+      "-"
+    ],
+    [
+      "Firefox and Safari compatibility; all 20 pages one by one",
+      "NOT TESTED",
+      "-"
+    ]
+  ]
 }

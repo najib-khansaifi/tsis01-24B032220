@@ -1,32 +1,32 @@
 test_id,ac_id,category,steps,expected,actual,result,date,evidence,fix
-T-01,AC-01,navigation,"Open all 20 pages, the chooser, 404 page and assets",HTTP 200 for each,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-02,AC-05,language,"Read <html lang>, dir and charset of every page","lang=en/kk/ru/ps, dir=rtl for ps, UTF-8",As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-03,AC-04,language,On every page click each other language,Same page opens in that language,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-04,AC-21,language,Compare the four dictionaries and check the script of every string,"Same 115 keys, none empty, right script",As expected,PASS,2026-12-05,docs/evidence/test-results.json,A first stricter check wrongly rejected 5 short Pashto strings; threshold set to 60 characters (commit 13fd2ca)
-T-05,AC-03,language,"Compare kk, ru and ps strings with English",No string left in English except names and technology terms,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-06,AC-06,language,"Look for Kazakh letters, Cyrillic and Arabic-script text in rendered pages",Characters present and drawn,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-07,AC-07,responsive,"Open 20 pages at 320, 375, 768 and 1440 px",No horizontal scroll; margins intact,As expected,PASS,2026-12-05,docs/evidence/test-results.json,Cards touched the screen edge at 320 px; grid minimum width reduced (commit 13fd2ca)
-T-08,AC-08,navigation,"On a phone width press Menu, then Escape","aria-expanded true, then menu closes",As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-09,AC-12,accessibility,Check every image for alt text and loading,Non-empty translated alt; image loads,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-10,,links,Follow every internal link and #anchor,No broken links,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-11,AC-09,forms,"Submit the contact form empty, with 9 characters, bad email, over-long message","Translated error, focus on first wrong field, announced in live region",As expected,PASS,2026-12-05,docs/evidence/test-results.json,Over-long Cyrillic message was not refused; limit of 2000 encoded characters added (commit 13fd2ca)
-T-12,AC-12,accessibility,"Check h1, heading order, landmarks, labels; Tab to skip link","One h1, no jumps, labelled landmarks, skip link works",As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-13,AC-13,accessibility,Read colours from style.css and compute contrast,Text >= 4.5:1; input border and focus >= 3:1,As expected,PASS,2026-12-05,docs/evidence/test-results.json,"Muted text was 4.15:1 and input border 2.11:1; colours darkened (commits 5b75973, 13fd2ca)"
-T-14,AC-20,content,Read title and meta description of each page,Own translated title and description,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-15,AC-17,compatibility,Load pages with JavaScript disabled,"Text, navigation and language links work; form shows fallback",As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-16,AC-16,error handling,Open the 404 page,Friendly page with way home in four languages,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-17,AC-14,privacy,"Scan all files for phone, student ID, address; inspect photo EXIF",None found; no EXIF/GPS,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-18,AC-15,security,"Check CSP, inline scripts/styles, secrets, redirect rule",CSP on every page; no inline code; no secrets,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-19,AC-15,performance,Record network requests and page weights,No third-party request; every page < 300 KB,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-20,AC-19,language,"Choose a language on the chooser, return to /, then use ?choose",Choice remembered; ?choose shows cards,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-21,AC-18,accessibility,Load with and without prefers-reduced-motion,Animation off when reduced motion is set; opacity never animated,As expected,PASS,2026-12-05,docs/evidence/test-results.json,Scroll-reveal animation removed after flicker found (commit 13fd2ca)
-T-22,AC-05,language,Open Pashto pages and read computed direction and layout,"rtl, brand on the right, switcher on the left",As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-23,AC-21,content,Check required content is visible on its page in each language,All required content present,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-24,AC-02,navigation,"Click 'Read more' (#teaching) on phone, laptop, desktop in 4 languages",Heading visible below the header,As expected,PASS,2026-12-05,docs/evidence/test-results.json,Anchor landed under sticky header; scroll-padding added (commit 13fd2ca)
-T-25,AC-18,visual,Load pages and read opacity of blocks on screen and in print,Fully opaque immediately,As expected,PASS,2026-12-05,docs/evidence/test-results.json,"Content hidden in print by scroll-reveal; animation removed (commits 13fd2ca, cb17f37)"
-T-26,AC-07,responsive,Open at 320x256 (about 400% zoom) and use the menu,Header not sticky; last menu item reachable,As expected,PASS,2026-12-05,docs/evidence/test-results.json,Sticky header filled the screen; sticky only on large screens (commit 13fd2ca)
-T-27,,security,Statically inspect .htaccess,"Loop-safe HTTPS redirect, 404 page, UTF-8, no listing (not run on the real host)",As expected,PASS,2026-12-05,docs/evidence/test-results.json,Redirect rule replaced by loop-safe version (commit 13fd2ca)
-T-28,,quality,"Paste Russian into kk, Dari into ps, a Kazakh letter into ru and run the build check",Check rejects all three,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-29,AC-22,language,"Check lang-kk/ru/en buttons, html lang after click, data-section values, meta tags, http://",All markers present; no http://,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-30,AC-10,forms,Fill the form with valid input and submit,mailto to the owner with translated subject and UTF-8 body,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
-T-31,AC-11,privacy,Search every published file for the full email address,Not present as one string,As expected,PASS,2026-12-05,docs/evidence/test-results.json,
+T-01,AC-01,navigation,"Open all 20 pages, the chooser, 404 page and assets",HTTP 200 for each,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-02,AC-05,language,"Read <html lang>, dir and charset of every page","lang=en/kk/ru/ps, dir=rtl for ps, UTF-8",As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-03,AC-04,language,On every page click each other language,Same page opens in that language,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-04,AC-21,language,Compare the four dictionaries and check the script of every string,"Same 115 keys, none empty, right script",As expected,PASS,2026-12-06,docs/evidence/test-results.json,A first stricter check wrongly rejected 5 short Pashto strings; threshold set to 60 characters (commit 13fd2ca)
+T-05,AC-03,language,"Compare kk, ru and ps strings with English",No string left in English except names and technology terms,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-06,AC-06,language,"Look for Kazakh letters, Cyrillic and Arabic-script text in rendered pages",Characters present and drawn,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-07,AC-07,responsive,"Open 20 pages at 320, 375, 768 and 1440 px",No horizontal scroll; margins intact,As expected,PASS,2026-12-06,docs/evidence/test-results.json,Cards touched the screen edge at 320 px; grid minimum width reduced (commit 13fd2ca)
+T-08,AC-08,navigation,"On a phone width press Menu, then Escape","aria-expanded true, then menu closes",As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-09,AC-12,accessibility,Check every image for alt text and loading,Non-empty translated alt; image loads,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-10,,links,Follow every internal link and #anchor,No broken links,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-11,AC-09,forms,"Submit the contact form empty, with 9 characters, bad email, over-long message","Translated error, focus on first wrong field, announced in live region",As expected,PASS,2026-12-06,docs/evidence/test-results.json,Over-long Cyrillic message was not refused; limit of 2000 encoded characters added (commit 13fd2ca)
+T-12,AC-12,accessibility,"Check h1, heading order, landmarks, labels; Tab to skip link","One h1, no jumps, labelled landmarks, skip link works",As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-13,AC-13,accessibility,Read colours from style.css and compute contrast,Text >= 4.5:1; input border and focus >= 3:1,As expected,PASS,2026-12-06,docs/evidence/test-results.json,"Muted text was 4.15:1 and input border 2.11:1; colours darkened (commits 5b75973, 13fd2ca)"
+T-14,AC-20,content,Read title and meta description of each page,Own translated title and description,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-15,AC-17,compatibility,Load pages with JavaScript disabled,"Text, navigation and language links work; form shows fallback",As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-16,AC-16,error handling,Open the 404 page,Friendly page with way home in four languages,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-17,AC-14,privacy,"Scan all files for phone, student ID, address; inspect photo EXIF",None found; no EXIF/GPS,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-18,AC-15,security,"Check CSP, inline scripts/styles, secrets, redirect rule",CSP on every page; no inline code; no secrets,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-19,AC-15,performance,Record network requests and page weights,No third-party request; every page < 300 KB,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-20,AC-19,language,"Choose a language on the chooser, return to /, then use ?choose",Choice remembered; ?choose shows cards,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-21,AC-18,accessibility,Load with and without prefers-reduced-motion,Animation off when reduced motion is set; opacity never animated,As expected,PASS,2026-12-06,docs/evidence/test-results.json,Scroll-reveal animation removed after flicker found (commit 13fd2ca)
+T-22,AC-05,language,Open Pashto pages and read computed direction and layout,"rtl, brand on the right, switcher on the left",As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-23,AC-21,content,Check required content is visible on its page in each language,All required content present,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-24,AC-02,navigation,"Click 'Read more' (#teaching) on phone, laptop, desktop in 4 languages",Heading visible below the header,As expected,PASS,2026-12-06,docs/evidence/test-results.json,Anchor landed under sticky header; scroll-padding added (commit 13fd2ca)
+T-25,AC-18,visual,Load pages and read opacity of blocks on screen and in print,Fully opaque immediately,As expected,PASS,2026-12-06,docs/evidence/test-results.json,"Content hidden in print by scroll-reveal; animation removed (commits 13fd2ca, cb17f37)"
+T-26,AC-07,responsive,Open at 320x256 (about 400% zoom) and use the menu,Header not sticky; last menu item reachable,As expected,PASS,2026-12-06,docs/evidence/test-results.json,Sticky header filled the screen; sticky only on large screens (commit 13fd2ca)
+T-27,,security,Statically inspect .htaccess,"Loop-safe HTTPS redirect, 404 page, UTF-8, no listing (not run on the real host)",As expected,PASS,2026-12-06,docs/evidence/test-results.json,Redirect rule replaced by loop-safe version (commit 13fd2ca)
+T-28,,quality,"Paste Russian into kk, Dari into ps, a Kazakh letter into ru and run the build check",Check rejects all three,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-29,AC-22,language,"Check lang-kk/ru/en buttons, html lang after click, data-section values, meta tags, http://",All markers present; no http://,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-30,AC-10,forms,Fill the form with valid input and submit,mailto to the owner with translated subject and UTF-8 body,As expected,PASS,2026-12-06,docs/evidence/test-results.json,
+T-31,AC-11,privacy,Search every published file for the full email address,Not present as one string,As expected,PASS,2026-12-06,docs/evidence/test-results.json,

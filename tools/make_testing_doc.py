@@ -9,7 +9,9 @@ res = json.loads((R/"docs"/"evidence"/"test-results.json").read_text(encoding="u
 def ev(name):
     f = R/"docs"/"evidence"/name
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
-manual, live = ev("manual-test.json"), ev("live-checks.json")
+manual = ev("manual-test.json")
+launch = json.loads((R/"docs"/"evidence"/"launch.json").read_text(encoding="utf-8"))
+live = bool(launch.get("site_url"))
 L = ["# Testing, security and quality", "",
  "## Automated checks", "",
  f"Run: {res['executed']} (Asia/Almaty), {res['browser']}, against a local copy of `src/`. **{res['passed']}/{res['total']} tests passed.** Command: `python3 -I tools/tests/run_tests.py` (site served on port 8765). Raw results: `docs/evidence/test-results.json`; one row per test in `docs/tests.csv`.", "",
@@ -21,7 +23,7 @@ for a in [r for r in req if r["type"] == "AC"]:
     txt = a["text"] if len(a["text"]) < 130 else a["text"][:127] + "..."
     L.append(f"| **{a['id']}** {txt} | {', '.join(t['test_id'] for t in ts)} | {ok} |")
 L += ["", "Extra tests without an acceptance criterion: " + ", ".join(t["test_id"] for t in tests if not t["ac_id"]) + ".",
- "AC-06 (Arabic-script shaping) was also judged by eye on the screenshots in `docs/evidence/screens/`; the build container used fallback fonts, so Pashto must be re-checked on the live site.",
+ "AC-06 (Arabic-script shaping) was also judged by eye on the screenshots in `docs/evidence/screens/`; the build container used fallback fonts, so Pashto was re-checked on the live site (docs/evidence/live/live-ps-education.png).",
  "Browser compatibility: automation ran in Chromium only. Firefox and Safari were not tested.", "",
  "## Manual user testing", ""]
 if manual:
@@ -33,6 +35,9 @@ else:
           "| # | Task | Result | Problem seen | Correction made |", "|---|---|---|---|---|"]
     for i, t in enumerate(["Open the site, choose Қазақша; read the home page", "Switch to Русский, then English, from the Education page", "Switch to پښتو; text reads right to left", "Find the high school and the five subjects", "Open Contact, press the send button empty; read the error", "Type a valid message; the email app should open", "Open a wrong address (/nothing) and use the way home", "Use the phone menu"], 1):
         L.append(f"| {i} | {t} | | | |")
+if live:
+    L += ["", f"## Checks on the live site ({launch['site_url']}, {launch['date']})", "", "Done by the owner in a browser and on a phone; screenshots in `docs/evidence/live/`.", "", "| Check | Result | Evidence |", "|---|---|---|"]
+    L += [f"| {a} | {b} | {c} |" for a, b, c in launch["live_rows"]]
 L += ["", "## Defects and corrections", "", "| Defect | Found by | Correction | Commit |", "|---|---|---|---|",
  "| Muted text contrast 4.15:1 (below 4.5:1) | test T-13 | text colour darkened | 5b75973 |",
  "| Input border contrast 2.11:1 (below 3:1) | AI review, then T-13 extended | border uses the darker muted colour | 13fd2ca |",

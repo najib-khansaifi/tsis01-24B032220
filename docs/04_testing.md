@@ -2,7 +2,7 @@
 
 ## Automated checks
 
-Run: 2026-12-05 14:41 (Asia/Almaty), Chromium (Google Chrome, headless) via Playwright, against a local copy of `src/`. **31/31 tests passed.** Command: `python3 -I tools/tests/run_tests.py` (site served on port 8765). Raw results: `docs/evidence/test-results.json`; one row per test in `docs/tests.csv`.
+Run: 2026-12-06 04:35 (Asia/Almaty), Chromium (Google Chrome, headless) via Playwright, against a local copy of `src/`. **31/31 tests passed.** Command: `python3 -I tools/tests/run_tests.py` (site served on port 8765). Raw results: `docs/evidence/test-results.json`; one row per test in `docs/tests.csv`.
 
 Requirements traceability (every acceptance criterion maps to at least one test and its result):
 
@@ -32,7 +32,7 @@ Requirements traceability (every acceptance criterion maps to at least one test 
 | **AC-22** every page has language buttons data-testid="lang-kk", lang-ru, lang-en that change <html lang>, and content blocks are marked ... | T-29 | PASS |
 
 Extra tests without an acceptance criterion: T-10, T-27, T-28.
-AC-06 (Arabic-script shaping) was also judged by eye on the screenshots in `docs/evidence/screens/`; the build container used fallback fonts, so Pashto must be re-checked on the live site.
+AC-06 (Arabic-script shaping) was also judged by eye on the screenshots in `docs/evidence/screens/`; the build container used fallback fonts, so Pashto was re-checked on the live site (docs/evidence/live/live-ps-education.png).
 Browser compatibility: automation ran in Chromium only. Firefox and Safari were not tested.
 
 ## Manual user testing
@@ -49,6 +49,23 @@ Browser compatibility: automation ran in Chromium only. Firefox and Safari were 
 | 6 | Type a valid message; the email app should open | | | |
 | 7 | Open a wrong address (/nothing) and use the way home | | | |
 | 8 | Use the phone menu | | | |
+
+## Checks on the live site (https://najibullah-portfolio.gt.tc, 2026-12-05)
+
+Done by the owner in a browser and on a phone; screenshots in `docs/evidence/live/`.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Open the HTTPS address and the language chooser | PASS | live-en-home.png |
+| Russian home page: Cyrillic displays correctly | PASS | live-ru-home.png |
+| Kazakh home and education pages: Kazakh letters display correctly | PASS | live-kk-home.png, live-kk-education.png |
+| Pashto education page: text and menu run right to left | PASS | live-ps-education.png |
+| Contact form, empty submit: translated errors (English, Russian) | PASS | live-en-contact-errors.png, live-ru-contact-errors.png |
+| Wrong address shows the four-language 404 page | PASS | live-404.png |
+| Phone layout works | PASS | reported by the owner, no screenshot |
+| http:// address redirects to https:// | PASS | reported by the owner, no screenshot |
+| Contact form opens the mail application | NOT TESTED | - |
+| Firefox and Safari compatibility; all 20 pages one by one | NOT TESTED | - |
 
 ## Defects and corrections
 
@@ -69,7 +86,7 @@ Browser compatibility: automation ran in Chromium only. Firefox and Safari were 
 
 | Area | What was done | Evidence |
 |---|---|---|
-| HTTPS | `.htaccess` redirects to https only when the proxy reports plain http (cannot loop); no `http://` text anywhere in the site | T-27 (static), T-29; live check pending |
+| HTTPS | `.htaccess` redirects to https only when the proxy reports plain http (cannot loop); no `http://` text anywhere in the site | T-27 (static), T-29; live check in `docs/06_deployment.md` |
 | Input validation | name, email and message checked in the browser; message length limited; encoded link length limited to 2000; all dictionary text is HTML-escaped by the build | T-11, T-30 |
 | Secrets | no passwords, keys, tokens or logins in the repository or the site; no login exists | T-18 |
 | Authentication | not implemented; nothing private is published | `docs/03_design.md` D4 |

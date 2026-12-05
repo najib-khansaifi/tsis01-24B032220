@@ -6,22 +6,29 @@
 - Vibe-coding tool: Claude (claude.ai, https).
 
 ## Public URL
-**Not yet published.** Add the HTTPS address to `docs/evidence/launch.json` and run `python3 tools/finalize.py`.
+https://najibullah-portfolio.gt.tc
 
 ## Release tag
-`v1.0`; final commit: `f38a053` (the full 40-character SHA of the tag is given in the submission form: `git rev-parse v1.0`).
+`v1.0`; final commit: `ab52906` (the full 40-character SHA of the tag is given in the submission form: `git rev-parse v1.0`).
 
 ## Launch date
-**Not yet launched.**
+2026-12-05
 
 ## Screenshots
-No live-site screenshots yet.
+![docs/evidence/live/live-en-home.png](docs/evidence/live/live-en-home.png)
+![docs/evidence/live/live-ru-home.png](docs/evidence/live/live-ru-home.png)
+![docs/evidence/live/live-kk-home.png](docs/evidence/live/live-kk-home.png)
+![docs/evidence/live/live-kk-education.png](docs/evidence/live/live-kk-education.png)
+![docs/evidence/live/live-ps-education.png](docs/evidence/live/live-ps-education.png)
+![docs/evidence/live/live-en-contact-errors.png](docs/evidence/live/live-en-contact-errors.png)
+![docs/evidence/live/live-ru-contact-errors.png](docs/evidence/live/live-ru-contact-errors.png)
+![docs/evidence/live/live-404.png](docs/evidence/live/live-404.png)
 
 ## Checks on hosted site
-**Not yet performed.** After upload, check on the live HTTPS address: all three languages (and Pashto), every page, navigation, images, the contact form, the 404 page (`/nothing`), http:// redirecting to https://, desktop and phone. Record the results here.
+On the live site I opened the English, Russian, Kazakh and Pashto pages. The Kazakh and Russian letters displayed correctly and Pashto ran right to left. I tested the empty contact form (translated error messages in English and Russian), a wrong address (the four-language 404 page), the phone layout, and the http:// address, which went to the https:// address. I did not test on the live site whether the mail application opens, nor Firefox or Safari.
 
 ## Hosting limitations
-Free plan: limited control of HTTP headers, no uptime guarantee, possible provider banner. The `.htaccess` HTTPS redirect could not be tested before upload; if the live site shows "too many redirects", remove the four redirect lines.
+Free InfinityFree plan with a free subdomain (najibullah-portfolio.gt.tc): limited control of HTTP headers (so the Content-Security-Policy is a meta tag), no uptime guarantee, a new address can take time to become reachable everywhere (InfinityFree warns of up to 72 hours of DNS caching).
 
 ## How to deploy (steps)
 1. Create a free InfinityFree account (never put its password in the repository or any submitted file) and a free subdomain.
