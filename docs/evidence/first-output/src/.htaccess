@@ -1,0 +1,23 @@
+# Apache settings for InfinityFree hosting (upload this file to htdocs/ together with the site).
+
+# Always use HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Correct encoding for Kazakh, Russian and Pashto text
+AddDefaultCharset UTF-8
+
+# Friendly error page
+ErrorDocument 404 /404.html
+
+# Basic security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Do not list folders
+Options -Indexes

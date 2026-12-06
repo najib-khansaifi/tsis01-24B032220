@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{@lang}}" dir="{{@dir}}">
+<head>
+{{>head}}
+</head>
+<body class="page-contact">
+{{>header}}
+<main id="main" tabindex="-1">
+  <div class="wrap page-head">
+    <h1>{{contact.h1}}</h1>
+    <p class="lead">{{contact.lead}}</p>
+  </div>
+
+  <section class="wrap section" aria-labelledby="form-title">
+    <p class="email-line"><strong>{{contact.email.label}}:</strong>
+      <span id="email-slot" dir="ltr" data-user="najeebsaifi5" data-domain="gmail.com">najeebsaifi5 [at] gmail [dot] com</span>
+    </p>
+
+    <h2 id="form-title">{{contact.form.h}}</h2>
+    <p class="muted">{{contact.form.note}}</p>
+    <noscript><p class="notice">{{contact.nojs}}</p></noscript>
+
+    <form id="contact-form" class="form" novalidate hidden data-subject="{{contact.subject}}">
+      <div class="field">
+        <label for="f-name">{{contact.f.name}}</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="e-name">
+        <p class="error" id="e-name" hidden>{{contact.err.name}}</p>
+      </div>
+      <div class="field">
+        <label for="f-email">{{contact.f.email}}</label>
+        <input id="f-email" name="email" type="email" dir="ltr" autocomplete="email" required maxlength="120" aria-describedby="e-email">
+        <p class="error" id="e-email" hidden>{{contact.err.email}}</p>
+      </div>
+      <div class="field">
+        <label for="f-msg">{{contact.f.msg}}</label>
+        <textarea id="f-msg" name="message" rows="6" required minlength="10" maxlength="1000" aria-describedby="e-msg"></textarea>
+        <p class="error" id="e-msg" hidden>{{contact.err.msg}}</p>
+      </div>
+      <button class="btn btn-primary" type="submit">{{contact.f.send}}</button>
+      <p class="notice" id="form-ok" role="status" hidden>{{contact.ok}}</p>
+    </form>
+  </section>
+
+  <section class="wrap section" aria-labelledby="priv-title">
+    <div class="card privacy">
+      <h2 id="priv-title" class="h3">{{contact.priv.h}}</h2>
+      <ul class="plain">
+        <li>{{contact.priv1}}</li>
+        <li>{{contact.priv2}}</li>
+        <li>{{contact.priv3}}</li>
+        <li>{{contact.priv4}}</li>
+      </ul>
+    </div>
+  </section>
+</main>
+{{>footer}}
+</body>
+</html>
